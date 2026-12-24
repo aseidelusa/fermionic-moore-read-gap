@@ -1,0 +1,15 @@
+{
+ "method": "direct-signed",
+ "gamma": "17733/1000000",
+ "certificate": "7da59a876fa9947b12741aed4c3088c736ab157a4cdddbdb122da345265714ca",
+ "ledger": "5cd9dac27167afb45921f0c0d43871a028da0f33c362bf7f01e306b0af6cae2d",
+ "receipt": "547a3874f955f1d26017b9209b5a365f0d780401f4fef9e3b800959f9c4154e4",
+ "charge": "3324159973/500000000000",
+ "K": 17,
+ "J": 35,
+ "labels": 936,
+ "nonempty": 771,
+ "coefficient": "5542340027/500000000000",
+ "decimal": "0.011084680054",
+ "positive": true
+}

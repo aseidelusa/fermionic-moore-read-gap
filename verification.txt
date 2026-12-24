@@ -1,0 +1,46 @@
+The fermionic Moore–Read spectral gap
+Alexander Seidel and Xiang Tang
+December 24, 2026   |   Full signed verification
+
+A clean Git checkout of the verification files was used on x86-64 Linux.
+CPython 3.12.16, NumPy 2.3.5, SciPy 1.17.0, python-flint 0.9.0, g++ 14.2.0.
+Invocation with the local path to the release asset substituted for the example
+
+    bash verify.sh /path/to/calm17h.npz 7
+
+Exit status 0. All 936 labels appeared exactly once, 771 with nonempty
+support. Their ranks sum to 196132. The upper triangles contain 81754656
+entries. All sector ranks and the exact conclusion agreed with the archived
+calculation. See signed.res, signed.json and late.json for this run.
+
+Selected output follows in the order printed. Absolute paths, routine
+per-sector timing lines and intermediate construction progress are omitted.
+Execution times and parallel order affect the signed.res digest. Compare
+sector labels and ranks between runs, and check the exact final fraction.
+
+Distribution checksums match.
+signed ledger 5cd9dac27167afb45921f0c0d43871a028da0f33c362bf7f01e306b0af6cae2d sum d 0.003745262569254
+ideal proved 17 4 35 fbe638bf8c8442774ed59df11d8b74aa4d195b2ab9cac969a9df5d6da1e50c06 2.4343979358673096
+ideal proved 17 5 37 3d7c94826daa0cfc268badc527e08742a9d2b234facaf8017a944d30f280553b 25.57955527305603
+ideal proved 17 6 39 e79cee686e90646f5bf94a23c2521562934a2c25a4d9c3cfd050201a9eeb5f52 65.05470681190491
+alternate calm17h.npz 17733/1000000 7da59a876fa9947b12741aed4c3088c736ab157a4cdddbdb122da345265714ca 640 2.065117835998535
+baseline core_17_4_35.bin fbe638bf8c8442774ed59df11d8b74aa4d195b2ab9cac969a9df5d6da1e50c06
+baseline core_17_5_37.bin 3d7c94826daa0cfc268badc527e08742a9d2b234facaf8017a944d30f280553b
+baseline core_17_6_39.bin e79cee686e90646f5bf94a23c2521562934a2c25a4d9c3cfd050201a9eeb5f52
+alternate complete 936 771 338.82831025123596
+input charge 0.007919740352357 5.880852943202861e-06 14024
+matrix price 0.007919740352357 5.880852943202861e-06 0.0 0.0003176479642006543 1.185077117094646e-10 8243269289/1000000000000 0.008243269289
+signed total 0.0003176480836997971 0.002585409292468 9.709960131231416e-15 0.003745262569254 3324159973/500000000000 0.006648319946
+signed direct proof {'method': 'direct-signed', 'gamma': '17733/1000000', 'certificate': '7da59a876fa9947b12741aed4c3088c736ab157a4cdddbdb122da345265714ca', 'ledger': '5cd9dac27167afb45921f0c0d43871a028da0f33c362bf7f01e306b0af6cae2d', 'receipt': '547a3874f955f1d26017b9209b5a365f0d780401f4fef9e3b800959f9c4154e4', 'charge': '3324159973/500000000000', 'K': 17, 'J': 35, 'labels': 936, 'nonempty': 771, 'coefficient': '5542340027/500000000000', 'decimal': '0.011084680054', 'positive': True} 412.3543612957001
+signed ledger 5cd9dac27167afb45921f0c0d43871a028da0f33c362bf7f01e306b0af6cae2d sum d 0.003745262569254
+input charge 0.007919740352357 5.880852943202861e-06 14024
+matrix price 0.007919740352357 5.880852943202861e-06 0.0 0.0003176479642006543 1.185077117094646e-10 8243269289/1000000000000 0.008243269289
+signed total 0.0003176480836997971 0.002585409292468 9.709960131231416e-15 0.003745262569254 3324159973/500000000000 0.006648319946
+pair band 63 80 1 104 4.592151743837668 2.3082822041879636e-06
+pair band 63 80 3 101 5.632887124639814 6.886631978049817e-08
+pair band 81 98 1 134 5.138941702905492 3.3071027401912806e-09
+pair band 81 98 3 131 6.324310416628023 7.627553854334744e-11
+pair band 99 120 1 164 5.627765574307849 4.07119377448762e-12
+pair band 99 120 3 161 6.978015795910691 7.694709688267172e-14
+conditional on direct signed head {'ledger': '5cd9dac27167afb45921f0c0d43871a028da0f33c362bf7f01e306b0af6cae2d', 'head': '17733/1000000', 'previous': '3324159973/500000000000', 'replaced': 0.0003176479642006543, 'new_tail': 2.3805362933242524e-06, 'charge': '6333052519/1000000000000', 'net': '11399947481/1000000000000', 'decimal': 0.011399947481}
+Verified H_N^2 >= D_{>=35} + 11399947481/1000000000000 H_N

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite Alexander Seidel and Xiang Tang and the version used. For the planar lower bound see Theorem 1 of the December 24 proof notes."
+title: "The fermionic Moore–Read spectral gap"
+type: software
+authors:
+  - family-names: Seidel
+    given-names: Alexander
+  - family-names: Tang
+    given-names: Xiang
+version: "0.1-rc.1"
+date-released: "2026-12-24"
+url: "https://github.com/aseidelusa/fermionic-moore-read-gap"
+# See LICENSE.md for the scope of the MIT and CC BY 4.0 licenses.
+abstract: >-
+  Proof notes, certificate data and verification programs for the uniform gap
+  of the planar fermionic Moore–Read three-body Hamiltonian in the lowest
+  Landau level. Each unordered triple contributes a unit projector onto
+  internal degree three. The lower bound on the positive spectrum is
+  11399947481/1000000000000 for every particle number and angular momentum.
+  The full verification requires the calm17h.npz asset from this version.
+keywords:
+  - fractional quantum Hall effect
+  - Moore–Read state
+  - spectral gap
+  - lowest Landau level
+  - computer-assisted proof
