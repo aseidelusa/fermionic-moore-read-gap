@@ -30,9 +30,13 @@ The [verification transcript](verification.txt) records a fresh run from a clean
 
 The checks certify the finite inequalities and the arithmetic of the estimates, subject to the analytical arguments and the correctness of the implementation. The existence of a transcript alone cannot establish these claims. We invite independent mathematical and computational verification.
 
+## Changes since the release candidate
+
+Version v0.1 expands the derivation of the full Gram matrix and the interchanged electron indices in Section 3. Section 4 distinguishes the permutation within a four-electron state from the shuffle with its spectators. These changes also appear in the Markdown notes. All programs, input data, verification records and the witness are byte-for-byte identical to those used for [v0.1-rc.1](https://github.com/aseidelusa/fermionic-moore-read-gap/commit/c62f9a514a2e486546a6af31b79279e4a6f3a4c0).
+
 ## Original SHA-256 checksums
 
-The first digest identifies the original research archive, retained separately. The second identifies the external witness, supplied unchanged with the [private pre-release](https://github.com/aseidelusa/fermionic-moore-read-gap/releases/tag/v0.1-rc.1). Only the witness is needed in addition to the repository files.
+The first digest identifies the original research archive, retained separately. The second identifies the external witness, first supplied with the [release candidate](https://github.com/aseidelusa/fermionic-moore-read-gap/releases/tag/v0.1-rc.1) and distributed unchanged with [v0.1](https://github.com/aseidelusa/fermionic-moore-read-gap/releases/tag/v0.1). Only the witness is needed in addition to the repository files.
 
 ```text
 304a452d4af0096b330c5f663738657bd462309fb38f346efde7697793aea609  Fermionic_MR_Christmas_IV_2026-12-24.zip

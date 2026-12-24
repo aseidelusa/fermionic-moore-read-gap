@@ -7,7 +7,7 @@ authors:
     given-names: Alexander
   - family-names: Tang
     given-names: Xiang
-version: "0.1-rc.1"
+version: "0.1"
 date-released: "2026-12-24"
 url: "https://github.com/aseidelusa/fermionic-moore-read-gap"
 # See LICENSE.md for the scope of the MIT and CC BY 4.0 licenses.
@@ -17,7 +17,10 @@ abstract: >-
   Landau level. Each unordered triple contributes a unit projector onto
   internal degree three. The lower bound on the positive spectrum is
   11399947481/1000000000000 for every particle number and angular momentum.
-  The full verification requires the calm17h.npz asset from this version.
+  The full verification also requires the witness at
+  https://github.com/aseidelusa/fermionic-moore-read-gap/releases/download/v0.1/calm17h.npz
+  (651,025,906 bytes). The software is licensed under MIT. The proof notes
+  and supporting data, including the witness, are licensed under CC BY 4.0.
 keywords:
   - fractional quantum Hall effect
   - Moore–Read state

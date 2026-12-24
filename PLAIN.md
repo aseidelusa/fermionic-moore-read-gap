@@ -21,13 +21,14 @@ $$
 
 Take the electron axis toward the appended electron. The trimer antisymmetrized with this one spectator has intrinsic degree $3+p$. Thus $s_p=0$ at $p=0,1,2,4$, using the minimal alternating degree six and the absence of an intrinsic symmetric linear polynomial.
 
-Write $Y_n$ for the marked unordered pair density at relative total degree n in odd internal powers of $(x-y)/\sqrt2$ and powers of the other axis pointing to the pair center, tracing out the common center and all remaining electrons. Its trace sums over n to the binomial count of remaining pairs. If $P$ rotates these axes to sequential electron levels $p,n-p$, then
+Write $Y_n$ for the marked unordered pair density at relative total degree n in odd internal powers of $(x-y)/\sqrt2$ and powers of the other axis pointing to the pair center, tracing out the common center and all remaining electrons. Its trace sums over n to the binomial count of remaining pairs. We will also need the interference between two different ways of removing the electrons in succession. Let $u_\ell$ be the vector left over in pair channel $\ell$, with the common center retained, and write $(Y_n)_{\ell\ell'}=\langle u_\ell,u_{\ell'}\rangle$. If $P$ rotates the pair axes to the axes for successive removals, the full Gram matrix is
 
 $$
-C^n_{pp}=2(PY_nP^*)_{pp}.
+C^n_{ij}=\big\langle A^{(4)}_{n-i}g_i,A^{(4)}_{n-j}g_j\big\rangle
+       =2(PY_nP^*)_{ij},\qquad 0\le i,j\le n.
 $$
 
-Both ordered extractions in a normalized pair amplitude give the factor two. All matrices used against the Hermitian data are real.
+Indeed, the normalized pair of orbitals $r<s$ has ordered wave function $(|r,s\rangle-|s,r\rangle)/\sqrt{2}$. Successive annihilation in $r$ and $s$ extracts the full Slater amplitude, hence $\sqrt{2}$ times its ordered component. Changing to the sequential axes rotates both sides of the inner product by the same real matrix $P$. The factor of two thus applies to the off-diagonal entries as well, even for complex parent states.
 
 Expanding the square by ordered pairs of triples gives the diagonal H, a single transposition term from unions of four labels, a pair of transpositions from unions of five labels and the ordered disjoint sum. To see the coefficients, fix the first triple in each overlap. For a fixed remaining electron there are three choices of its partner within the triple. For a fixed unordered remaining pair there are three choices of the omitted member of the triple. Under a permutation interchanging one or two chosen electrons, the sign of the original alternating vector is respectively minus or plus. Insert the fixed triple projection on each side of the permutation, using $P_{\sigma I}\psi=\operatorname{sgn}(\sigma)U_\sigma P_I\psi$. Multiplication by the number of choices of the first triple converts exactly to the marked norm convention above. All spectator center degrees remain free. Each choice of pairing in a double interchange gives the same expression by antisymmetry on either side.
 
@@ -90,16 +91,23 @@ $$
  \qquad x_i(a)^2=\frac{3^i(I+a)!}{i!(I!)^2a!\,4^a},\qquad x_i(a)>0 .
 $$
 
-With a packet cutoff R let $A_i=R-I$ in mode f and zero in mode g, with $0\le I\le R$. Take the expectation of the positive Gram and pair with a PSD coefficient matrix V supplied as a rational rectangular factor times its transpose. The identity $c_{I+a}c_{L+b}^\dagger=\delta_{I+a,L+b}-c_{L+b}^\dagger c_{I+a}$ gives a diagonal term and subtracts a term with the two indices interchanged. Thus the crossed term, summed over all degrees, is bounded above by the diagonal contribution. This explains its plus sign in the matrix test. In the diagonal term the center trace forces $a=b$ and the orbital equality then forces $i=j$. Thus the total diagonal is $\sum_i V_{ii}\sum_a x_i(a)^2 s_i$.
+With a packet cutoff R let $A_i=R-I$ in mode f and zero in mode g, with $0\le I\le R$. Take the expectation of the positive Gram and pair with a PSD coefficient matrix V supplied as a rational rectangular factor times its transpose. To see which electron is removed on either side, put $L=j-p$, $k=I+a$, $l=L+b$, $X=U_{ia}G$ and $Y=U_{jb}G$. The anticommutation relations give
 
-In the subtracted term at $i\le j$ write $L=j-p$, $r=n-i$, $s=n-j$, $u=a+b$ and $D=i+j-p-n$. Couple $U_{ia}$ with electron $L+b$, and $U_{jb}$ with electron $I+a$. At intrinsic degree n after trimer removal both orders have common center $D+u$, which must be nonnegative. The electron-relative coefficient in the first coupling is
+$$
+\langle c_k^\dagger X,c_l^\dagger Y\rangle
+=\delta_{kl}\langle X,Y\rangle-\langle c_l X,c_k Y\rangle.
+$$
+
+The orbital inserted on one side is thus removed on the other. Positivity of the original Gram matrix bounds the crossed term by the diagonal contribution after summing over all degrees. This explains its plus sign in the matrix test. In the diagonal term the center trace forces $a=b$ and the orbital equality then forces $i=j$. Thus the total diagonal is $\sum_i V_{ii}\sum_a x_i(a)^2 s_i$.
+
+In the subtracted term at $i\le j$ write $r=n-i$, $s=n-j$, $u=a+b$ and $D=i+j-p-n$. Couple $U_{ia}$ with electron $L+b$, and $U_{jb}$ with electron $I+a$. At intrinsic degree n after trimer removal both orders have common center $D+u$, which must be nonnegative. The electron-relative coefficient in the first coupling is
 
 $$
 O_1=J_1\sqrt{\frac{(L+b)!\,a!}{r!(D+u)!5^{L+u}}},
  \qquad J_1=[z^{L+b}](2z-1)^r(2+z)^{D+u}.
 $$
 
-This follows by expanding the normalized relative and center creations on masses four and one. For $O_2$ exchange $(i,a,I,r)$ and $(j,b,L,s)$. The trace factor on the five-electron side is $(4/3)(3/5)=4/5$. The ordered Gram is twice the rotated pair Gram, including the cross terms since these two orders use exactly the same sequential pair basis. In the integer polynomial rotation convention the coefficient to add in position $i,j$ of the middle matrix, before sandwiching by J, is $V_{ij}W^n_{ij}$, where
+This follows by expanding the normalized relative and center creations on masses four and one. For $O_2$ exchange $(i,a,I,r)$ and $(j,b,L,s)$. The trace factor on the five-electron side is $(4/3)(3/5)=4/5$. The crossed term involves $C^n_{ij}$. The factor of two in the Gram identity therefore combines with the trace factor to give $8/5$ also when $i\ne j$. In the integer polynomial rotation convention the coefficient to add in position $i,j$ of the middle matrix, before sandwiching by J, is $V_{ij}W^n_{ij}$, where
 
 $$
 \begin{split}

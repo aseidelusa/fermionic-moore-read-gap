@@ -20,7 +20,7 @@ For the argument in the browser, start with [the theorem and its proof](THEOREM.
 
 ## Reproduce the finite checks
 
-**Obtain the witness separately.** Download [calm17h.npz](https://github.com/aseidelusa/fermionic-moore-read-gap/releases/download/v0.1-rc.1/calm17h.npz) under **Assets** in [v0.1-rc.1](https://github.com/aseidelusa/fermionic-moore-read-gap/releases/tag/v0.1-rc.1). Save the file outside the checkout. It has 651,025,906 bytes. The GitHub source archives contain the verifier and the [witness checksum](calm17h.npz.sha256). A full verification also requires the NPZ file. The verifier checks its size and SHA-256 digest before reading it.
+**Obtain the witness separately.** Download [calm17h.npz](https://github.com/aseidelusa/fermionic-moore-read-gap/releases/download/v0.1/calm17h.npz) under **Assets** in [v0.1](https://github.com/aseidelusa/fermionic-moore-read-gap/releases/tag/v0.1). Save the file outside the checkout. It has 651,025,906 bytes. The source archives contain the verifier and the [witness checksum](calm17h.npz.sha256). A full verification also requires the NPZ file. The verifier checks its size and SHA-256 digest before reading it. The [release candidate](https://github.com/aseidelusa/fermionic-moore-read-gap/releases/download/v0.1-rc.1/calm17h.npz) supplies a byte-identical copy.
 
 We tested on x86-64 Linux with Bash, GNU core utilities, g++ with C++17 support, the GMP development libraries (including gmpxx), and CPython 3.12. Use a filesystem that permits loading a compiled shared library. From the repository root, with the virtual environment and witness outside that directory, run
 
@@ -54,7 +54,7 @@ See [PROVENANCE.md](PROVENANCE.md) for the chronology and original file digests,
 
 This joint work builds on the [Seidel–Tang spectator formalism](https://github.com/aseidelusa/laughlin-spectator-formalism). The [bosonic Moore–Read result](https://github.com/aseidelusa/bosonic-moore-read-gap) is treated separately. We used AI assistance in the research, implementation and preparation of the proof notes. We welcome independent review.
 
-> Alexander Seidel and Xiang Tang, *A uniform gap for the planar fermionic Moore–Read Hamiltonian*, proof notes, December 24, 2026, Theorem 1. Version v0.1-rc.1.
+> Alexander Seidel and Xiang Tang, *A uniform gap for the planar fermionic Moore–Read Hamiltonian*, proof notes, December 24, 2026, Theorem 1. Version v0.1.
 
 ## Licenses
 
