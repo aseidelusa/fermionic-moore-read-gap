@@ -1,0 +1,472 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\renewcommand{\sfdefault}{lmss}
+\usepackage{amsmath,amssymb,booktabs,microtype,geometry,xcolor,fancyhdr,array}
+\geometry{left=.92in,right=.92in,top=.97in,bottom=.98in,headheight=16pt,headsep=16pt,footskip=30pt}
+\definecolor{ink}{HTML}{172E43}
+\definecolor{sea}{HTML}{00635D}
+\definecolor{pale}{HTML}{ECF5F4}
+\definecolor{rust}{HTML}{974128}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={A uniform gap on the sphere},pdfauthor={Alexander Seidel and Xiang Tang}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\sffamily\bfseries\small SPHERICAL GEOMETRY \quad / \quad FERMIONIC MOORE--READ}
+\fancyhead[R]{\color{ink}\sffamily\small v0.2\quad 24 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Spherical gap \quad / \quad Transfer of a local certificate}
+\fancyfoot[R]{\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\large\color{sea}#1\quad}{\fontsize{20}{24}\selectfont\bfseries\color{ink}#2}\par\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\cue}[1]{{\color{rust}\sffamily\bfseries #1}\enspace}
+\newcommand{\callout}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\par\endgroup}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Lift}{\operatorname{Lift}}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\W}{\mathcal W}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\sref}[1]{{\sffamily\small\color{sea}#1}}
+\newcommand{\dm}[1]{{\ttfamily\small #1}}
+\newcommand{\hh}{\hspace{1.5em}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\Sp}{\operatorname{spec}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\Pl}{\mathrm{pl}}
+\head{01}{A uniform Moore--Read gap on the sphere}
+\textbf{Alexander Seidel and Xiang Tang}\par
+\textit{Transferring the fermionic three-body estimate from the plane to the sphere.}
+
+Let $L$ be the number of flux quanta, $V_L=\operatorname{Sym}^L\mathbb C^2$ the one-electron space, and $H=H_{N,L}$ the sum over unordered triples of the unit orthogonal projector onto the spin $(3L-6)/2$ summand of $\bigwedge^3V_L$. Use $0\le N\le L+1$. The Hamiltonian is zero for $N<3$. Otherwise the Slater determinant on the first $N$ orbitals contains $012$, so the positive spectrum is nonempty.
+
+\callout{\cue{Theorem} In this normalization there is a constant $c>0$ independent of $N,L$ such that $H^2\succeq cH$. More precisely, for $L\ge2$,
+\[
+ \boxed{\displaystyle
+ H^2\succeq D_{\ge35}^{\,L}
+ +\left(0.021973974496-\frac{10^{19}}{L}\right)H .}
+\]
+Here $D_{\ge35}^{\,L}$ is the sum of the ordered disjoint contacts with relative spin deficit at least 35, defined on page 2. In particular
+\[
+ \liminf_{L\to\infty}\ \min_{3\le N\le L+1}\min\big(\Sp H_{N,L}\setminus\{0\}\big)
+ \ \ge\ 0.021973974496 .
+\]
+The curvature constant is intentionally coarse. It gives a sufficient threshold $L\ge10^{22}$ for the bound $1/50$. We do not infer that threshold is necessary.}
+
+\sub{What supplies the uniformity}
+A fixed finite window on the sphere can be compared to the plane by a diagonal change of basis. The trimer subspace is transported exactly. An error in an ordinary $m$-particle norm might grow like $\binom Nm$ under lifting. Here the error has a compact trimer on both sides. Its lift is estimated by the number of spectators at bounded relative degree after removing that trimer, uniformly in $N$.
+
+There is a second difficulty at angular degrees that grow with the flux. In a highest-weight coupling, exchange forces one of two disjoint blocks of spectators to carry an unusually small orbital sum. The Clebsch--Gordan recurrence makes this event exponentially small. This is the step that allows a fixed-window comparison to control the full square.
+
+\sub{Scope and inputs}
+The transfer uses the finite matrices in our companion note \emph{A planar Moore--Read gap above 0.02} (MC). Page 3 lists the inputs required beyond the value of the planar gap. Page 15 treats the remaining fluxes. The proof makes no assumption on filling, the number of zero modes or thermodynamic convergence.
+\newpage
+\head{02}{Marking a spherical trimer}
+Write $e_k$ for the unit orbital at distance $k$ from the highest weight of $V_L$. Our operators obey
+\[
+ J_+ e_k=\sqrt{k(L-k+1)}\,e_{k-1},\qquad J_-=J_+^* .
+\]
+Set $A=3L-6$. The determinant $012$ is the unique vector up to scale of lowest orbital sum in $\bigwedge^3V_L$ and is killed by $J_+$. It therefore generates a copy $t:V_A\to\bigwedge^3V_L$. Choose its isometric inclusion with positive vacuum phase. Let $T_a$ annihilate $te_a$, using reverse Slater order. For a normalized vector $\psi$ set
+\[
+ H=\sum_{a=0}^A T_a^\dagger T_a,\quad h=\la\psi,H\psi\ra,\quad
+ G=h^{-1/2}\sum_a e_a\otimes T_a\psi\qquad(h>0).
+\]
+This tag has norm one. For $r=1,2,3$, remove an unordered $r$-tuple of spectators from $G$ by forming $\sum_S (I\otimes c_S)G\otimes e_S$, with $S$ increasing. Trace the remaining spectators to obtain $\rho_r$ on $V_A\otimes\bigwedge^r V_L$, of trace $\binom{N-3}r$. If there are too few spectators the density is zero.
+
+\sub{The marked square}
+For an operator $B$ on that tagged space write $W_r(x\otimes y)=tx\wedge y$, using the exterior product of normalized Slaters. With $[N]$ denoting the unordered subset lift, expansion in determinants gives
+\[
+ \la\psi,(W_r B W_r^*)^{[N]}\psi\ra=h\,\tr(B\rho_r).
+\]
+Indeed each annihilation in the lift is $c_S T_a$. Equivalently $W_r=\sqrt{\binom{3+r}3}\Alt_{3+r}(t\otimes I)$.
+
+For $r=1,2$ compress the permutation interchanging $r$ prescribed trimer electrons with the outside block to $tV_A\otimes\bigwedge^rV_L$, using the isometry $t$. View each exterior factor in the antisymmetric tensor space with its isometric normalization. Multiply by $(-1)^r3$ and denote the result by $E_r$. Put $E_3=I\otimes tt^*$. Then
+\[
+ H^2=H+\sum_{r=1}^3 Q_{3+r}^{[N]},\qquad Q_{3+r}=W_r E_r W_r^* .
+\]
+For fixed first triple and fixed extra electrons, three choices replace one member or two members of the triple. Each has the indicated sign by alternation. For disjoint triples there is one choice, with both orders counted by the first mark. Explicitly, the square on a union of $m=3+r$ electrons is a sum of $\binom m3\binom3r$ ordered products using every electron. Between alternating vectors each product has the same matrix element. Moving the exchange permutation to the ket gives the sign and the remaining factor $\binom m3$ is supplied by the two wedge maps. For $r=3$ the two projectors already act on disjoint factors.
+
+\callout{In $V_A\otimes V_A$, project onto the sum of irreducibles $V_{2A-2j}$ for $j\ge35$. Inserting this projection between $I\otimes t$ and its adjoint in $E_3$ and lifting as above defines $D_{\ge35}^{\,L}$. Even $j$ give zero after wedging. Put $\delta=\la D_{\ge35}^{\,L}\ra/h$ and $q=\la H^2\ra/h$.}
+\newpage
+\head{03}{Finite inputs from the plane}
+We refer to the \href{https://github.com/aseidelusa/fermionic-moore-read-gap/tree/v0.1}{\textsf{v0.1}} proof included in the repository. We use its center, exterior and exchange identities and the following MC data. A superscript $0$ denotes planar oscillator data. The MC supplement and its verifiers are in \dm{planar/}. Specifically, \dm{v0.1/PLAIN.md} supplies the two permutation kernels, \dm{SHADOW.md} the core construction and \dm{CENTER.md} the planar trace normalization. MC pages 2--3 and 9 specify the altered laboratory test. Its pages 4--8 give the angular comparison, including the exact final price.
+
+\sub{The laboratory}
+Take $\gamma=0.017733$, $K=17$ and degree cutoffs $b_4=35$, $b_5=37$, $b_6=39$. Use the full Fock space on $0,\dots,17$. With $B^0_{ak}=c_k T^0_a$, the verified assertion is
+\[
+ \sum_{m=4}^6\Lift L_m^0+\W^0+
+ \sum_{a=0}^{15} \left(\frac{1-\gamma}{16}+d_a\right)T_a^{0*}T_a^0
+ -\sum_{a+k=b+l}U_{ak,bl} B_{ak}^{0*} B^0_{bl}\succeq0 .
+\]
+Write $\calL^0$ for this left side, with the Ward sum $\W^0$ specified on page 6. The last sum uses $a,b\le15$, $k,l\le17$ and includes both orders. We have $d=\sum_a d_a=-0.004387982106328$. Here and below use the orbitals in the window for an ordinary lift of a laboratory operator, with no restriction on unchanged spectator orbitals. The unrounded $L_m^0$ have both legs in the trimer span and vanish above degree $b_m$. Their common-oscillator traces times $3/m$ give the planar $Q_m^0$ on intrinsic degrees through $b_m$. We also use $H_m^0\succeq0.02$ on its range, which follows from the planar theorem of MC proved first.
+
+More explicitly, replace the spins of page 2 with oscillators and take the normalized center descendants of $012$ as $t_a^0$. Define $H_m^0,Q_m^0$ by the same triple and ordered union formulas. With $U_{e,d}^0$ carrying the degree-$d$ center vacuum to weight $e$ by normalized common raising, the identity checked in the core construction is
+\[
+ \frac3m\sum_{e=d}^{b_m} U_{e,d}^{0*} L_m^0 U_{e,d}^0
+ =U_{d,d}^{0*}Q_m^0 U_{d,d}^0 \qquad(d\le b_m).
+\]
+
+\sub{The angular certificate}
+The relative overlaps on tag and electron are
+\[
+ O_{ak,p}=\frac{3^{(p-a)/2}}{2^{a+k}}\sqrt{\frac{p!(a+k-p)!}{a!k!}}\,
+ [x^p](3-x)^a(1+x)^k,\qquad
+ v_p=\frac34\sum_{a+k=b+l}U_{ak,bl}O_{ak,p} O_{bl,p},
+\]
+with $O=0$ for $p>a+k$. The MC pair comparison uses 130 creation packets, binomial capacities and mass-four polynomials. Its matrix tests and costs $w_i$ are specified on pages 11--14 below. The final mass-three polynomial $W$ covers $w_p-v_p$ except at $0,1,2,4$ and costs $C_*=\frac43W(1)=0.00014700278235031388957\ldots$.
+
+\sub{Additional bounds checked in this supplement}
+The file \dm{inputs.py} gives $\|L_m^0\|\le20$, $\sum|d_a|<1$ and $\sum|U_{ak,bl}|<1$. For each divided core entry floored to $z$ at 108 bits, its physical absolute value is bounded by $(|z|+1)2^{-108}/\sqrt{g(S)g(T)}$, $g(S)=\prod_{i\in S}i!$. The code bounds row sums by using integer lower bounds on the square roots. It also checks the Ward bound on page 6, polynomial and packet norms, and the four-row restriction on page 11.
+\newpage
+\head{04}{A uniform bound on the marked densities}
+We work with $L\ge10^9$ until the last page. Let $\cal A$ denote conjugation averaged over $\SU$ with probability Haar measure. It is positive, commutes with exterior lifting, and kills a commutator with any infinitesimal generator by invariance, including complex linear combinations. On a sum of copies of $V_b$ the average is the identity on $V_b$ times the partial trace over $V_b$ divided by $b+1$. An irreducible of doubled spin $b$ has dimension $b+1$. The averaging formula follows from Schur's lemma. In particular $(A+1)\cal A(T_a^\dagger T_a)=H$.
+
+\sub{Spin deficit and highest weights}
+In $V_A\otimes\bigwedge^r V_L$ let $P_{r,n}$ project to all copies of $V_{A+rL-2n}$. Absent channels give zero. A highest vector of this type has tag level plus spectator orbital sum $n$. Applying $W_r$ carries the channel to electronic deficit $3+n$. Define
+\[
+ \tau_{r,n}=\tr(P_{r,n}\rho_r),\qquad s_n=\tau_{1,n}.
+\]
+For $r=2$ use the odd pair levels $j$ in $\bigwedge^2V_L=\bigoplus_{j\ {\rm odd}} V_{2L-2j}$, retaining only admissible couplings. Let $Y_n$ be the partial trace of the $n$ block over the spin factor in this basis, padded by zeros. It is positive with trace $\tau_{2,n}$. Highest and descendant vectors have the same matrix on multiplicity indices for any invariant operator.
+
+\sub{Counting by a single weight slice}
+Let $a_r(n)$ count increasing $r$-tuples of nonnegative orbitals of sum at most $n$, ignoring the upper cutoff. Each choice allows at most one tag level at weight $n$. The sum of the corresponding product projections dominates the full highest space at $n$. For a fixed tag level $a$ and spectator tuple $S$ the expectation of $(A+1)\cal A(|a\rangle\langle a|\otimes |S\rangle\langle S|)$ against $\rho_r$ is at most one. Indeed $c_S$ is a contraction even after rotation, and the tag factor integrates to the identity. Averaging the slice bound proves
+\[
+ \tau_{r,n}\le \frac{A+rL-2n+1}{A+1}\,a_r(n)
+\]
+on present channels. We will use $a_1(n)=n+1$, $a_2(n)=\lfloor(n+1)^2/4\rfloor$ and $a_3(n)\le(n+1)^3/6$ by counting the six permutations. In particular $s_n\le4(n+1)/3$ for $n\ge1$ and $\tr Y_n\le5(n+1)^2/12$ for $n\ge2$. For any tag $V_a$ with $a\ge L$ and vector $F\in V_a\otimes\bigwedge^k V_L$, define $s_j(F)$ by the same one-electron extraction without normalizing $F$. The same argument gives $s_j(F)\le2(j+1)\|F\|^2$.
+
+\callout{There are exact zeros. Four-electron highest vectors at deficits $3,4,5,7$ are absent. The minimum is 6 and the unique weight at 7 descends from 6. Thus $s_0=s_1=s_2=s_4=0$ by the marked lift identity. The five-electron minimum 10 gives $Y_n=0$ for $n<7$.}
+\newpage
+\head{05}{Comparing spin and oscillator couplings}
+In a product of at most six spins $V_{m_iL+b_i}$ use $M=\sum m_i\le6$, $m_i\ge1$ integral and $B=\sum |b_i|\le400$. Identify orbitals with the oscillator number basis. Write $C_L=\sum_i J_{+,i}/\sqrt{ML}$ and $C_0=\sum_i\sqrt{m_i/M}\,a_i$ with oscillator lowerings $a_i$. On the slice of total orbital level $s$ assume $s\le\min_i(m_iL+b_i)$. Put $D=ML+\sum b_i$.
+
+\sub{A comparison valid on a growing slice}
+The line or multiplicity space of deficit $j$ has $C_L^*C_L$ eigenvalue $(s-j)(D-s-j+1)/(ML)$. In the plane the eigenvalue is $s-j$. These spaces have the same dimensions. Indeed each spin weight through $s$ has the unrestricted monomial dimension, and adjacent differences give the multiplicities. The same argument applies to alternating blocks of identical factors. We use the formula in the range $s\le D/2$.
+
+Directly from the ladder coefficients,
+\[
+ \|C_L-C_0\|\le (B+s)\sqrt s/L,\qquad
+ \|C_L\|\le 2\sqrt{s},\quad \|C_0\|\le\sqrt{s}.
+\]
+For the first inequality bound the difference of the square roots at orbital $k$ by $(|b_i|+k)/(L\sqrt{M m_i})$ before multiplying by $\sqrt k$. Apply Cauchy--Schwarz with $\sum_i1/(Mm_i)\le1$ and $\sum_i\|a_iv\|^2=s\|v\|^2$. For the second use the displayed spin eigenvalue. Applied to a unit vector in the spherical $j$ space, the residual of $C_0^* C_0-(s-j)$ has norm at most
+\[
+ \frac{3s(B+s)+s(B+2s)}L=\frac{(4B+5s)s}L\le\frac{500(s+1)^2}L ,
+\]
+where the second term accounts for the eigenvalue shift. The planar spacing is one. By equal ranks and the principal-angle formula the same bound holds for the difference of the projections.
+
+\sub{Phases and sequential rotations}
+For two factors the fixed-$j$ line is simple. Choose the highest phase so that the relative coordinate points towards the second factor, and use positive normalized descending ladders. For a pair of electrons one may instead point towards the first factor, on both geometries. Whenever $(4B+5s)s/L<1$ the resulting unit vectors differ by at most $2(4B+5s)s/L$. To see that the phase is consistent, vary $1/L$ continuously from zero. The normalized highest coefficients follow the recurrence on page 9, and the descendants follow by the ladder rule. The norm and eigenvalue formulas extend to real spin parameters in these slices by the same ladder commutation, with positive factors. The projection bound stays below one, so the real overlap cannot change sign.
+
+\callout{For $s\le100$ each such vector changes by less than $1.1\cdot10^7/L$. A coupled vector formed by two successive rotations changes by at most $2.2\cdot10^7/L$ by composing isometries. The second bound uses orthogonality of distinct intermediate levels. This controls individual overlaps, including signs.}
+\newpage
+\head{06}{Transporting the Ward terms}
+On a single orbital define $D e_k=d(k)e_k$ with
+\[
+ d(k)^2=\prod_{i=0}^{k-1}(1-i/L).
+\]
+Use $D_m=\bigwedge^m D$, and $\widehat D=\bigoplus_m D_m$ on the window. In this paragraph $C$ denotes unnormalized oscillator lowering, and $C'$ is spherical raising of the spin weight, $J_+/\sqrt L$, summed over the participating electrons. The orbital raising satisfies $C'^*D_m=D_m C^*$ on levels that fit. In particular
+\[
+ D_3 t_a^0=\beta_a t_a,\quad
+ \beta_a=d(0)d(1)d(2)\sqrt{\prod_{i=0}^{a-1}\frac{3L-6-i}{3L}},
+ \qquad t_a=te_a .
+\]
+This follows by raising $012$. For orbital sum at most 39, $\|I-D_m\|\le 10^3/L$ by the product inequality, and for $a\le36$, $1-\beta_a\le10^3/L$.
+
+\sub{Boundary cancellation}
+A planar Ward transition pairs a high column $z=t_a^0\wedge e_R$ with a low column $w=t_b^0\wedge e_S$ in the same particle count $m$. The low column fits through orbital 16, with $b\le14$. The high column fits through 17, with $a\le15$. Append 17 on the right by $R_{17}$, which kills a repeated orbital. Use the transition
+\[
+ \mathcal V=|D_m z\rangle\langle D_m w|
+   +|R_{17}D_m z\rangle\langle R_{17}D_m w| .
+\]
+This is a sum of dyads on the specified particle sectors of the window, zero on the others. It commutes with $c_{17}^\dagger$ because the phases of appending to the two legs agree and the low column has no 17. The only boundary summand of the full lowering is proportional to $c_{17}^\dagger c_{18}$, and $\mathcal V$ is even. Hence $-[C',\mathcal V]$ is a window operator after exterior extension. Its Hermitian part has zero full Haar average. Write $\W^0$ for the sum with the planar multipliers of the terms $-\tfrac12([C,\mathcal V_0]+[C,\mathcal V_0]^*)$, where $\mathcal V_0$ omits both $D_m$ factors. For the sphere use the same multipliers on these wedge columns with unit inputs, replacing $C,\mathcal V_0$ by $C',\mathcal V$.
+
+\sub{Controlling the difference}
+Pull this commutator back by $\widehat D^{-1}$ on both sides. On the low leg $D_m^{-1}C'^*D_m=C^*$ in the window. On the high leg $D_m^{-1}C'D_m$ changes the lowering coefficients $\sqrt k$ on a spectator and $\sqrt{3a}$ on a trimer by factors $1-(k-1)/L$ and $1-(a+5)/(3L)$ respectively. This follows from the formula for $\beta_a$. Appended terms additionally acquire $d(17)^{-2}$, within $300/L$ of one. Each derivation has at most 19 summands of coefficient at most 8 before these factors. Thus the pulled-back difference per transition has total absolute dyad coefficient below $10^6/L$, including both copies and signs, since $4\cdot19\cdot8\cdot318<10^6$.
+
+The total absolute multiplier is below $10^{11}$ by \dm{inputs.py}. A divided column with spectator set $R$ carries the factor $\sqrt{2\cdot3^a/(a!\,g(R))}$ relative to $t_a^0\wedge e_R$. The check bounds both factors and each stored multiplier by powers of two. Truncation towards zero only reduces the absolute value.
+\newpage
+\head{07}{From a window inequality to a sphere inequality}
+Extend the positive congruence $\widehat D\calL^0\widehat D$ by the identity on the exterior and apply $\TT=(A+1)\cal A$. We compare this with the same formula using spherical $T_a$, the transitions on page 6 and the ordinary lifts of $L_m'=D_m L_m^0 D_m$. The following error bounds refer to expectations divided by $h$.
+
+\sub{Removing the spectator factors}
+For a local column $u$, annihilation satisfies
+\[
+ a(u)\widehat D=\widehat D\,a(D_m u)
+\]
+on the window, by multiplying the diagonal weights of the removed and remaining sets. Thus a congruenced lift of $|u\rangle\langle v|$ has an extra $\widehat D^2$ between the transformed creation and annihilation. On the whole window $0\preceq I-\widehat D^2\preceq 10^4 I/L$ by summing the orbital losses.
+
+Here $a(u)$ is the annihilator adjoint to wedging with $u$, and $\Lift$ extends the active operator by summing it over unordered subsets. An operator on the full window Fock space is tensored with the identity on the exterior modes.
+
+A column $\widehat D(t_a^0\wedge e_R)$ has the form $\beta_a t_a\wedge D_{|R|}e_R$. Its exclusive window dyad is bounded by the inclusive removal square, in turn bounded by $T_a^\dagger T_a$. Indeed the dyad is the corresponding removal square on that particle sector and zero elsewhere. By Cauchy--Schwarz a dyad with any two such legs therefore costs at most one after $\TT$ and division by $h$. Page 6 now bounds the entire Ward error by $10^{17}/L$. For the trimer and occupation terms use the same removal estimate, the extra spectator factor, and $D_3t_a^0=\beta_a t_a$. With the coefficient sums on page 3 these errors together are below $10^6/L$.
+
+\sub{The three core lifts}
+On the full planar $m$-electron space, write $P$ for the projection onto the range of $H_m^0$ through electronic degree $b_m$. Then $L_m^0=P L_m^0 P$, $\|L_m^0\|\le20$, and $P\preceq50 H_m^0|_{\le b_m}$, with the latter operator extended by zero. Consequently the absolute form error of removing $\widehat D^2$ in the core lift is bounded by
+\[
+ \frac{10^7}{L}\ \Lift\!\left(D_m H_m^0|_{\le b_m} D_m\right).
+\]
+Here we used the positive bound on the tensor product of $L_m^0$ and $I-\widehat D^2$ in the annihilation map. In this comparison the spectator error acts by identity extension outside the window. Use the full annihilation map with a slot for each active $m$-set of sum at most $b_m$, taking $D_m$ on this full active space. This leaves the signed form unchanged since $L_m^0$ itself vanishes off the window. The spectator operator is $(I-\widehat D^2)\otimes I_{\rm ext}$ for every slot. Expand the majorant in columns $D_m(t_a^0\wedge e_R)$ of degree at most 39. There are at most $40^4$ per core, and the inclusive estimate above applies to each.
+
+\callout{The spherical expression with ordinary core lifts and the new Ward sum therefore has normalized averaged expectation at least $-2\cdot10^{17}/L$. The Ward sum has exactly zero average. No positive lower bound on a smallest laboratory eigenvalue is needed.}
+\newpage
+\head{08}{The core error after lifting}
+Write $Q_m^{\rm cut}$ for $Q_m$ restricted to electronic deficits $d\le b_m$, with every spin weight retained. Define
+\[
+ \calE_m=(A+1)\cal A(L_m')-Q_m^{\rm cut}.
+\]
+It vanishes above the cutoff since each orbital weight $e$ in a core contributes only to deficits $d\le e$.
+
+\sub{Comparison on highest spaces}
+For $d\le e\le39$, page 5 with $B=0$ bounds the difference of the deficit-$d$ projections $P_e^L,P_e^0$ on the weight-$e$ slice by $8000/L$. At $e=d$ identify the highest spaces by $U_d^L=P_d^L P_d^0(P_d^0P_d^LP_d^0)^{-1/2}$ on $\ran P_d^0$. Since $P_d^0P_d^LP_d^0\succeq (1-\|P_d^L-P_d^0\|^2)P_d^0$, this isometry differs from inclusion $U_d^0$ by at most $2\cdot10^4/L$.
+
+At $e=d+k$, $k>0$, the descendant isometries satisfy
+\[
+ U_e^L=\frac{C_L^*U_{e-1}^L}{\sqrt k\sqrt{1-(2d+k-1)/(mL)}},\qquad
+ U_e^0=\frac{C_0^*U_{e-1}^0}{\sqrt k}.
+\]
+Replacing the raising and scalar in the first expression by their planar versions costs less than $10^3/L$, by page 5 and $\|C_L^*\|\le\sqrt e$ on the preceding slice. Now $P_e^0 C_0^*=C_0^*P_{e-1}^0$, and $C_0^*/\sqrt k$ is isometric on this projected space. Thus $\|P_e^0 U_e^L-U_e^0\|$ increases by at most $10^3/L$ per step. The perpendicular component is bounded by $8000/L$ at the last step. Hence $\|U_e^L-U_e^0\|\le10^5/L$.
+
+Compress $L_m'$ by these isometries, sum over $e=d,\ldots,b_m$, and multiply by $(A+1)/(mL-2d+1)$. This is precisely the spherical average on the multiplicity space. The ratio differs from $3/m$ by at most $100/L$. Since $\|L_m'\|\le20$ and $\|L_m'-L_m^0\|\le4\cdot10^4/L$, the total error against the planar trace is below $2\cdot10^8/L$. That trace with factor $3/m$ equals the planar union target. In the union target itself each triple projection changes by at most $10^4/L$ on the same weight, by page 6 and orthogonality of the trimer levels. There are at most $20^2$ ordered products, plus the highest-space identification. In particular $\|\calE_m\|\le10^9/L$.
+
+\sub{Using the trimer on both sides}
+On weight $d\le39$, the trimer span is exactly $D_m$ times its planar counterpart by page 6. Indeed $D_m$ maps each $t_a^0\wedge e_R$ to a nonzero scalar times $t_a\wedge e_R$, and these columns span the two ranges as $a,R$ vary. The rank is unchanged. The $m$-body Hamiltonian changes by at most $20\cdot10^4/L$, so its positive eigenvalues there exceed $1/100$. Both terms of $\calE_m$ are supported on this span and its spin orbits. For the union target this follows by projecting a triple on each side. Write $P_{\le b_m-3}$ for the sum of the corresponding marked projections of page 4. By equivariance,
+\[
+ \pm\calE_m\preceq\frac{10^{11}}{L}
+ W_{m-3} P_{\le b_m-3} W_{m-3}^* .
+\]
+Indeed $W_{m-3}W_{m-3}^*=H_{m,L}$. By pages 2 and 4 the sum of the three lifted errors, divided by $h$, is below $10^{18}/L$, using $3\cdot 40\cdot3\cdot40^3/6<10^7$.
+\newpage
+\head{09}{Exponential decay of the exchanges}
+In each marked channel let $E_{r,L}(n)$ be the matrix of $E_r$ on the highest space, for $r=1,2$. For $r=1$ set $j=0$. For $r=2$ only outside pair levels $j=1,3$ can contribute. Indeed a trimer subpair of level $j$ can reach at most doubled spin $3L-2j$, which must be at least $A$. Interchanging the two pairs therefore kills all other rows and columns.
+
+Throughout the estimates below we consider only $j=0$ for one electron and $j=1,3$ for two.
+
+\sub{A highest-weight concentration estimate}
+Couple the tag $V_A$ to the outside block $V_c$, where $c=rL-2j$ and $u=n-j$. A present channel has $0\le u\le\min(A,c)$. Its unit highest vector is
+\[
+ X_j=\sum_{x=0}^u(-1)^x\sqrt{p_x}\ t_x\otimes v_{j,u-x},\qquad
+ \frac{p_{x+1}}{p_x}=\frac{(u-x)(c-u+x+1)}{(x+1)(A-x)} .
+\]
+Here $v_{j,y}$ is the normalized outside descendant at level $y$. The ratio follows by annihilation under the total $J_+$. It decreases in $x$, as seen by pairing the factors $(u-x)/(A-x)$ and $(c-u+x+1)/(x+1)$. Already for $L\ge1000$, $c/A\le0.67$. For $u\ge5$ and $x\ge9u/20$ this ratio is at most $(11/9)\cdot0.67<5/6$. At $9u/20$, the second factor in the alternative grouping $(c-u+x+1)/(A-x)$ is at most $c/A$ since $11u/20-1\ge(3/4)9u/20$. The same bound holds for the planar law with ratio $(u-x)r/(3(x+1))$.
+
+The outside orbital sum is $n-x$. Denote the event that it is at most $(n+3)/2$ by the coordinate projection $B$. With $\theta=249/250$,
+\[
+ \|BX_j\|^2\le6(5/6)^{n/20-5/2},\qquad \|BX_j\|\le4\theta^n .
+\]
+Indeed the threshold for $x$ lies at least $n/20-5/2$ beyond $\lceil9u/20\rceil$. For $u<5$ use the trivial bound. These inequalities apply also to planar highest vectors.
+
+\callout{For the swap $S$ the original and exchanged outside sets are disjoint, and their total orbital sum is at most $n+3$. Thus $(I-B)S(I-B)=0$ on this weight. Each matrix element of $S$ between two such vectors is bounded by $8\theta^n$.}
+
+\sub{Comparing the two geometries}
+For $L\ge10^9$ and $n\le\sqrt L/16$, the ratios above divided by their planar limits are
+\[
+ \frac{1-(n+j-x-1)/(rL)}{1-(6+x)/(3L)} .
+\]
+They differ from one by at most $20(n+1)/L$. Taking logarithms of the successive products and normalizing gives $|\log\sqrt{p_x^L/p_x^0}|\le40(n+1)^2/L$, hence $|\sqrt{p_x^L/p_x^0}-1|\le100(n+1)^2/L$ since $(n+1)^2/L\le0.004$. The trimer formula on page 6 works through $x=n$ with norm difference at most $2\|I-D_3\|\le (n+3)(n+2)/L$ on its weight, by normalization. Page 5 with $B=0$ bounds the change of a pair descendant by $10(n+1)^2/L$ with the same phase convention.
+\newpage
+\head{10}{A summable curvature error}
+Work in the common tensor-product orbital basis of the two geometries. The summands indexed by $x$ on page 9 are orthogonal even after taking differences, since they have different trimer orbital sums. The event $B$ selects whole summands. Therefore for $n\le \sqrt L/16$,
+\[
+ \|X_j^L-X_j^0\|\le 200(n+1)^2/L,\qquad
+ \|B(X_j^L-X_j^0)\|\le 800(n+1)^2\theta^n/L .
+\]
+Expand the difference of the two swap forms, changing one vector at a time. In each term use $S=BS+(I-B)SB$, so either the difference or the other vector has the exponential bound. Including the factor three and the matrix size at most two gives
+\[
+ \|E_{r,L}(n)-E_{r,0}(n)\|
+ \le \frac{30000}{L}(n+1)^2\theta^n .
+\]
+Indeed the coefficient from this expansion is at most $4\cdot800\cdot3\cdot2$. For $n>\sqrt L/16$ the two undifferenced bounds give $96\theta^n$, which suffices as $96\cdot256<30000$. Pad absent channels by zero. On the exchange tails $n\ge33$ page 4 gives $\tau_{1,n}+\tau_{2,n}\le(n+1)^2$. Hence the combined normalized error is at most
+\[
+ \frac{30000}{L}\sum_{n\ge0}(n+1)^4\theta^n
+ \le\frac{30000\cdot4!}{L(1-\theta)^5}<10^{18}/L .
+\]
+This estimate controls occupations even at angular levels comparable to $L$.
+
+\sub{The signed inequality after averaging}
+For an occupation dyad the spherical average has coefficient at $p$ equal to the product of the two spin coupling overlaps times $(A+1)/(A+L-2p+1)$. This follows from page 4 in the tagged space, since the two legs have the same total degree. It vanishes above $a+k\le32$. By page 5 and the absolute sum bound on $U$, replacement by $v_p$ costs less than $10^{15}/L$ in total. Every trimer term averages exactly. Hence pages 2, 7 and 8 and the preceding tail estimate give
+\[
+ \boxed{\displaystyle q\ge\delta+\gamma-d+\sum_{p=0}^{32}v_ps_p
+ -\sum_{p\ge33} k_p s_p+\sum_{n\ge35}\tr(K_nY_n)-3\cdot10^{18}/L .}
+\]
+Here $-E_{1,0}(p)=k_p=(8p^2-12p+1)/(-3)^p$ and $K_n=E_{2,0}(n)$ are the planar v0.1 kernels. The cutoffs use electronic deficits $3+p$, $3+n$, $6+j$, so the last disjoint level in the laboratory core is $j=33$. The $Y_n$ and $s_p$ in this display are still spherical.
+
+\sub{Planar conventions}
+For the two odd internal modes in order $1,3$, with $u=(-2/3)^{n-3}$ and $b=\binom{n-1}2$, the v0.1 permutation calculation gives
+\[
+ K_{11}=u(16-40(n-1)+25b)/36,\quad K_{33}=3u/4,\quad
+ K_{13}=-u\sqrt{25b/48}.
+\]
+All remaining entries vanish. The pair axis is first minus second electron and the other relative axis points towards the pair.
+\newpage
+\head{11}{Transferring the pair matrices}
+For $7\le n\le76$ couple the tag to the first electron with deficit $i$, then to the second with deficit $n-i$. Denote the first marked vector by $g_i$ of tag $V_{A+L-2i}$ and squared norm $s_i$. Let $P^L_n$ be the isometry from the odd internal pair basis to these sequential levels. Explicitly, the coefficients of $g_i$ are obtained by projecting the one-electron extraction of $G$ onto the channel of deficit $i$ and identifying that channel with its tag space. The two orders of pair removal and the exact zeros of page 4 give
+\[
+ s_{n-i}(g_i)=2(P_n^L Y_n P_n^{L*})_{ii},\quad
+ \ran Y_n\subset\ker (P_n^L)_{F_0,:},\qquad F_0=\{0,1,2,4\}.
+\]
+Indeed the ordered two-electron tensor is $\sqrt2$ times the isometric inclusion of the normalized exterior tensor. A vanishing diagonal of a positive matrix gives a zero row. In the plane these two axes are related to the pair axes by the rotation with rows $(\sqrt{3/8},\sqrt{5/8})$ and $(-\sqrt{5/8},\sqrt{3/8})$. Write $P_n$ for its degree-$n$ isometry. Page 5 bounds each overlap difference by $4.4\cdot10^7/L$. Thus $\|P_n^L-P_n\|\le4\cdot10^{9}/L$ by the matrix sizes.
+
+\sub{The restricted space may move}
+Write $R=(P_n)_{F_0,:}$. The nonzero singular values of $R$ are at least $1/10$. The check in \dm{inputs.py} finds a principal minor of $RR^*$ of maximal rank larger than $1/100$ for each $n$. Indeed all eigenvalues are at most one, and the sum of such minors is the product of the nonzero eigenvalues. To see the rational encoding, let $B_{ki}$ be the coefficient of $x^k$ in $5^i(3x-1)^i(1+5x)^{n-i}$, for odd $i$. Put $H_i=15^i i!(n-i)!$ and $K_k=(3/40)^n5^{n-k}3^{-k}k!(n-k)!$. Expanding the rotation in normalized monomials gives $P_{ki}=\sqrt{K_k/H_i}\, B_{ki}$. Thus $(K_k\sum_i B_{ki}B_{li}/H_i)_{kl}$ is diagonally similar to $RR^*$ on the four rows. The exact check starts at size four and descends until a positive minor occurs.
+Consequently any unit vector $v\in\ran Y_n$ has distance at most $4\cdot10^{10}/L$ from $\ker R$ by applying the planar pseudoinverse to $Rv$. No assumption on constancy of the spherical restriction rank is required.
+
+\sub{The precise finite assertion used}
+The data of MC give a crossed packet matrix $Z_n$ in sequential coordinates and diagonal coefficients
+\[
+ D_i^n=\sum_t u_{it} B(4,t,n-i)+[x^{n-i}]W_i,\quad
+ B(m,t,j)=\binom tj\frac{m^{j+1}}{(m+1)^{t+1}},
+\]
+with $u_{it}\ge0$ and terms out of range zero. Put $K'_n=K_n$ for $n\ge35$ and zero otherwise. The verified matrices are
+\[
+ M_n=K'_n+P_n^*(Z_n+2\operatorname{diag}(D_i^n))P_n\succeq0
+ \quad\text{on }\ker R .
+\]
+The two checks in MC use different rational scalings and verify 1,191 pivots. Lower degrees with zero target are included because the crossed terms have no definite sign.
+\newpage
+\head{12}{The crossed terms and their costs}
+In each packet of MC use its integers $b,R$, positive matrix $V$ and indices $i$. Let $I_i=i-b$ with $0\le I_i\le R$, $b+2R\le76$. Take $0\le a\le R-I_i$ for mode $f$ and only $a=0$ for mode $g$. The mark $U_{ia}$ removes the tag and the first electron in channel $i$ at common level $a$. Form the rows
+\[
+ F_i=\sqrt{4/3}\sum_a x_i(a)c^\dagger_{I_i+a}U_{ia},
+ \qquad x_i(a)=\sqrt{\frac{3^i(I_i+a)!}{i!\,(I_i!)^2a!\,4^a}} .
+\]
+Average the positive Gram contracted with $V$, multiplying by $A+1$. Specifically, expand $\sum_{ij}V_{ij}\langle F_iG,F_jG\rangle$ before averaging on the input. Commuting $c_{I_i+a}$ past $c^\dagger_{I_j+a'}$ gives a diagonal term minus the pairing of $c_{I_j+a'}U_{ia}G$ with $c_{I_i+a}U_{ja'}G$. In the diagonal term the common-level trace forces $a=a'$ and the orbital equality then forces $i=j$. Its cost is
+\[
+ \sum_i V_{ii}\sum_a x_i(a)^2\frac43\frac{A+1}{A+L-2i+1}s_i .
+\]
+The crossed term against $Y_n$ is $P_n^{L*} Z_n^L P_n^L$. The second extraction gives the ordered tensor on page 11. Its Haar average retains precisely the pairings at equal total deficit and common level, divided by the dimension of that spin. With $O_i^L(a,k)$ the spin overlap of levels $a,k$ of $V_{A+L-2i}, V_L$ at deficit $n-i$, a packet contributes
+\[
+ (Z_n^L)_{ij}\mathrel{+}=
+ \frac83\frac{A+1}{A+2L-2n+1} V_{ij}
+ \sum_{a,a'}x_i(a)x_j(a') O_i^L(a,I_j+a') O_j^L(a',I_i+a).
+\]
+The common level is $i+j-b-n+a+a'$. Its nonnegativity forces $n\le b+2R$, and invalid overlaps are zero. The two electron orders supply the factor two. Each overlap uses orbital sum $a+I_j+a'\le 2R-I_i=b+2R-i\le76$. In the planar limit the prefactor becomes $8/5$, giving exactly $Z_n$.
+
+\sub{An error budget for the finite tests}
+Write $w_i^{\rm pk}=\sum_{\rm packets} V_{ii}\sum_a x_i(a)^2$. Its sum is below $0.006$. Each packet has at most 666 pairs $(i,a)$ by \dm{inputs.py}, so Cauchy--Schwarz and $|V_{ij}|\le\sqrt{V_{ii}V_{jj}}$ bound the sum of all absolute unrotated weights by $5$. Thus $\|Z_n\|\le10$, $\|Z_n^L-Z_n\|\le10^9/L$ by page 5, and $\|M_n\|\le20$ since $\sum u_{it}+\sum_i\|W_i\|_1<2$ and $\|K'_n\|\le3$.
+
+Project a unit vector of $\ran Y_n$ to $\ker R$ in the test of page 11. This costs at most $2\cdot20\cdot4\cdot10^{10}/L$ per unit, and replacing $P_n,Z_n$ by their spherical versions costs at most $(2\cdot20\cdot4\cdot10^9+10^9)/L$. Here one first changes the isometry with the planar matrix fixed, then changes $Z_n$. Summing with $\sum_{n=7}^{76}\tr Y_n<10^5$, using Gram positivity and bounding the change in diagonal cost by $10^6/L$, gives
+\[
+ \sum_{n=35}^{76}\tr(K_nY_n)
+ \ge-\sum_i w_i^{\rm pk}s_i-\sum_{n=7}^{76}\sum_{i=0}^n D_i^n s_{n-i}(g_i)-3\cdot10^{17}/L .
+\]
+\newpage
+\head{13}{A polynomial price on a curved surface}
+Let $F$ have a tag $V_a$ of doubled spin $a=mL+b$, $m=3,4$, $|b|\le200$. For a polynomial $W$ of degree at most 76 suppose
+\[
+ \lambda_t=[z^t]\frac{m^2-1}{m(m-z)}W\!\left(\frac{mz-1}{m-z}\right)\ge0
+ \quad(t\ge0).
+\]
+MC checks this condition for $W$ and all $W_i$ by Taylor coefficients and forward differences. Put $M_m(W)=\sum_t(t+1)^6\lambda_t$. We claim
+\[
+ \sum_j [x^j]W\,s_j(F)\le
+ \left(\frac{m+1}{m}W(1)+\frac{10^{10}}{L}M_m(W)\right)\|F\|^2 .
+\]
+
+\sub{Approximating the creation rows}
+By the crossed creation calculation on pages 4--5 of MC, the planar row
+$\sum_{k\ge0} b_t(k)c_{k+t}^\dagger\langle k|$ has cost one and crossed polynomial series
+\[
+ b_t(k)=(1-1/m)^{(t+1)/2}m^{-k/2}\sqrt{\binom{k+t}k},\qquad
+ L_t(x)=\frac{m}{m+x}\left(\frac{1+mx}{m+x}\right)^t .
+\]
+Indeed $b_t$ is the expansion of the squeezed vector $S_{1/\sqrt m}|0,t\rangle$ there. Substitution gives $W=\sum_t\lambda_t L_t$, $\sum_t\lambda_t=(m+1)W(1)/m$.
+
+On the sphere keep $k+t\le\lfloor L/2\rfloor$. Average the row square with factor $a+1$. Its diagonal cost is at most one. For indices $k,l$ the crossed coefficient at $j$ multiplies $b_t(k)b_t(l)$ by
+\[
+ \frac{a+1}{a+L-2j+1}\langle k,l+t|\Pi^L_j|l,k+t\rangle ,
+\]
+where $\Pi^L_j$ is the deficit-$j$ projection at orbital sum $s=k+l+t$. This follows by moving the annihilator past the creator, then applying the Haar rule. Page 5 applies since $s\le L$. The ratio is at most 5 and differs from $m/(m+1)$ by at most $10^3(s+1)/L$. Using $s_j(F)\le2(j+1)\|F\|^2$ and summing $j\le s$ costs at most $10^4(s+1)^4\|F\|^2/L$ per unweighted dyad. The omitted dyads satisfy the same estimate, since $s>L/2$ and every planar matrix element has modulus at most one.
+
+\sub{Summing without a spectator count}
+The law $b_t(k)^2$ makes $X=k+t+1$ a sum of $t+1$ positive geometric variables with success probability $1-1/m$. Thus $\mathbb E X^j\le(t+1)^j j!(3/2)^j$ by convexity and the rising factorial moment. Cauchy--Schwarz with weights $1/X$ gives
+\[
+ \sum_{k,l}(s+1)^4 b_t(k)b_t(l)
+ \le32\sqrt{\mathbb E X^{2}\,\mathbb E X^{10}}\le10^6(t+1)^6 .
+\]
+The series for $\Lambda(z)=\sum_t\lambda_t z^t$ converges for $|z|<m$. This justifies summing and proves the claim. For exact evaluation,
+\[
+ M_m(W)=\sum_{k=0}^6 c_k\Lambda^{(k)}(1),\qquad
+ (c_0,\ldots,c_6)=(1,63,301,350,140,21,1),
+\]
+by expanding $(t+1)^6$ in falling factorials. The code expands $\Lambda(1+y)$ to order six by substituting $1+(m+1)y/(m-1-y)$ into $W$ and multiplying by $(m^2-1)/(m(m-1-y))$.
+\newpage
+\head{14}{Closing the estimates}
+For $0\le t\le76$ the binomial price $\sum_j B(4,t,j)s_j(g_i)$ is bounded by $(1+10^{15}/L)s_i$. Indeed average a vacuum tag and occupied orbital $t$. The orbit of the tag gives cost one and the weights are the squared coupling overlaps times the Haar ratio. Page 5 gives the stated precision after summing with page 4. Extra terms above the tested range are nonnegative. Each $W_i$ is supported through $76-i$. Terms of total degree below 7 vanish by five-electron alternation.
+
+With $w_i=w_i^{\rm pk}+\sum_t u_{it}+\frac54W_i(1)$ the mass-four prices cost $\sum_i w_i s_i$ including the packets, before curvature errors. Since $[x^p]W\ge w_p-v_p$ off $F_0$, applying page 13 to $G$ bounds the net price by $C_*$ plus errors. The exact check \dm{inputs.py} gives
+\[
+ M_3(W)+\sum_i 2(i+1)M_4(W_i)<3\cdot10^7.
+\]
+Thus both polynomial errors together are below $3\cdot10^{17}/L$ by page 4. The binomial error is at most $154\cdot10^{15}/L$ since $\sum u_{it}<1$ and $s_i\le154$.
+
+\sub{The band from 77 to 120}
+Choose internal pair level $j=1,3$, with doubled spin $B=2L-2j$. The highest pair consists of at most $c_j=1,2$ Slaters respectively. Rotate it with success probability $p=5\cdot77/(6L)$ on a spin-$1/2$ factor. Its squared annihilation norm is at most $c_j$, since rotation is a one-particle unitary. Project the tag to its highest vector, average the azimuth of the pair, then average jointly with factor $A+1$. The coefficient on $Y_{j+r}(j,j)$ is
+\[
+ \frac{A+1}{A+B-2r+1}\ \mathbb E_{t\sim{\rm Bin}(B,p)}
+       \langle 0,t|\Pi^L_r|0,t\rangle .
+\]
+This follows by the binomial expansion of a rotated highest vector. All terms are nonnegative. Page 5 replaces the overlap by the mass of $\mathrm{Bin}(t,3/5)$ at $r$. Since $\mathbb E(t+1)^2<2\cdot10^4$, the total coefficient differs from $\frac35\pi_{77}(r)$ by at most $10^{11}/L$ in the band, where $\pi_\mu$ is the Poisson law. Indeed thinning gives $\mathrm{Bin}(B,3p/5)$, within $2B(3p/5)^2+77j/L$ of the target in total variation by coupling each Bernoulli with a Poisson of equal mean and adding the missing mean.
+
+Dropping all terms outside the band and using $\sum_{n=77}^{120}\tr Y_n<2\cdot10^5$ gives
+\[
+ \tfrac35\sum_{n=77}^{120}\pi_{77}(n-j)Y_n(j,j)\le c_j+10^{17}/L .
+\]
+The MC diagonal repairs $e_{jn}\ge0$ make $K_n+\operatorname{diag}(e_{jn})$ positive on the band. Their cost is $\sum_j c_j\max_n e_{jn}/(\frac35\underline\pi_{77}(n-j))$, using the lower Poisson bounds of MC. This sum is below $10^{-8}$ by the tail bound below, so the extra cost is below $10^{10}/L$.
+
+With the density estimates on page 4 and $\|K_n\|\le(n^2/2)(2/3)^{n-3}$, the remaining tails from MC page 8 are bounded by
+\[
+ R_1=\frac{32\cdot34^3}{3^{34}(1-(35/34)^3/3)},\quad
+ R_{2,\ge121}=\frac{5\cdot121^2\cdot122^2(2/3)^{118}}{24(1-(2/3)(122/121)^4)} .
+\]
+\callout{Add the planar band cost to $R_{2,\ge121}$ to obtain $R_2$. By MC page 8, $R_1+R_2<4.827743\cdot10^{-9}$. Thus
+\[
+ q\ge\delta+\gamma-d-C_*-R_1-R_2-10^{19}/L
+ \ge\delta+0.021973974496-10^{19}/L .
+\]}
+\newpage
+\head{15}{All fluxes and the exact small cases}
+The preceding proof applies for $L\ge10^9$. For $1000\le L<10^9$, page 9 gives $\|E_{r,L}(n)\|\le48\theta^n$ for $r=1,2$. The counting bounds of page 4 still apply, so by positivity of all disjoint channels
+\[
+ q-\delta\ge1-48\sum_{n\ge0}2(n+1)^2\theta^n\ge1-3\cdot10^9 .
+\]
+For $2\le L<1000$ each compressed permutation costs at most three after the multiplicity factor. Thus $q-\delta\ge1-3((N-3)+\binom{N-3}2)\ge-2L^2$. Both bounds imply the stated estimate with loss $10^{19}/L$.
+
+For $h=0$ all trimer removals vanish. This completes the operator inequality. Since $D_{\ge35}^{\,L}\succeq0$, the spectral theorem gives a gap at least $1/50$ for $L\ge10^{22}$.
+
+\sub{An explicit uniform constant}
+The remaining set of fluxes is finite. We give an arithmetic bound to avoid any dependence on uncomputed eigenvalues. Use $f_k=\sqrt{\binom Lk}\,e_k$. The action of $J_-$ is $(k+1)f_{k+1}$. Applying $J_-^a/a!$ to $f_0\wedge f_1\wedge f_2$ gives integer coordinates $\tfrac12\prod_{i,j\in S,\ i<j}(j-i)$ on triples $S$ of sum $3+a$, by the determinant of binomial polynomials of orders $0,1,2$. Its squared norm is $L\binom L2\binom A a$ by the spin ladder. The diagonal metric is integral. Thus the denominator
+\[
+ d_L=L\binom L2\,\operatorname{lcm}_{0\le a\le A}\binom A a
+\]
+makes $d_L H$ integral in the exterior $f$ basis. The lift introduces only shuffle signs. If $H$ has rank $r>0$, the product of its nonzero eigenvalues times $d_L^r$ is the absolute value of a nonzero integer characteristic coefficient. All eigenvalues are at most $\binom N3$.
+
+\callout{Put $B=10^{22}$, $d_*=B\binom B2(3B-6)!$, $M_*=\binom{B+1}3$ and $r_*=\binom{B+1}{\lfloor(B+1)/2\rfloor}$. Since every $\binom A a$ divides $A!$, a valid all-flux bound is
+\[
+ c=\min\{1/50,\ d_*^{-r_*} M_*^{\,1-r_*}\}>0 .
+\]
+This very small constant establishes uniformity. The quantitative value comes from the asymptotic estimate and the direct finite checks.}
+
+\sub{Exact checks at low flux}
+Every irreducible in an energy eigenspace contains the weight of orbital sum $\lfloor NL/2\rfloor$, by parity. On this block write $M=DH$ integral, $G$ for the diagonal metric and $r=\operatorname{rank} M$. The matrix $G(KM^2-DM)$ has rank at most $r$. The program \dm{small\_flux.py} finds an $r$-dimensional principal block that is strictly positive by an integer triangular congruence and strict diagonal dominance. This gives $r$ positive directions and leaves room only for the kernel of $M$. Thus all positive energies exceed $1/K$.
+
+For both $K=50$ and $K=3$ all 136 central blocks at $2\le L\le17$, $3\le N\le L+1$ pass, with total dimension 20,457 and total rank 17,509. An independent characteristic polynomial test verifies $K=50$ through $L=12$. The file \dm{arithmetic.py} checks the numerical error allowances and log coverage. We do not establish $1/50$ throughout $18\le L<10^{22}$.
+\end{document}

@@ -2,7 +2,7 @@
 
 Copyright (c) 2026 Alexander Seidel and Xiang Tang, to the extent copyright subsists in the original project materials.
 
-The following terms apply throughout this repository, including the companion witness and checksum distributed with this version. Each license applies to the materials specified below. Any separate notice attached to a file or component takes precedence for that material.
+The following terms apply throughout this repository, including the companion witness and checksum distributed with v0.1 and reused here. Each license applies to the materials specified below. Any separate notice attached to a file or component takes precedence for that material.
 
 ## Software
 
@@ -10,7 +10,7 @@ The **MIT License** applies to the Python, C++ and shell programs, including the
 
 ## Research documents and supporting data
 
-The **Creative Commons Attribution 4.0 International license (CC BY 4.0)** applies to the original research documents and supporting data, to the extent applicable copyright and similar rights exist. These materials include the proof notes in PDF, LaTeX and Markdown, the research documentation and provenance notes, the JSON inputs, the certificate witness `calm17h.npz`, verification transcripts and receipts, citation metadata and checksums.
+The **Creative Commons Attribution 4.0 International license (CC BY 4.0)** applies to the original research documents and supporting data, to the extent applicable copyright and similar rights exist. These materials include the proof notes in PDF, LaTeX and Markdown, the research documentation and provenance notes, the JSON and NPZ inputs, the certificate witness `calm17h.npz`, verification transcripts and receipts, citation metadata and checksums.
 
 Research data remain in this category when software reads or generates them. The license creates no rights in mathematical facts, numerical values or other material outside the scope of applicable rights.
 

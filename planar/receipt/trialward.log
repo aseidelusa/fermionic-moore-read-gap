@@ -1,0 +1,17 @@
+Input manifest 0497906dfaf4b9eca5f09d50710509ca4234585b0f0be8d94971e17d3d74ec2b
+baseline core_17_4_35.bin fbe638bf8c8442774ed59df11d8b74aa4d195b2ab9cac969a9df5d6da1e50c06
+baseline core_17_5_37.bin 3d7c94826daa0cfc268badc527e08742a9d2b234facaf8017a944d30f280553b
+baseline core_17_6_39.bin e79cee686e90646f5bf94a23c2521562934a2c25a4d9c3cfd050201a9eeb5f52
+signed ledger 3bdba9245c7c87b7c09145b2f37e9f2e7f7aa9f716b6da8d81346680b5f199af off-diagonal pairs 1480
+Omit additive Ward updates sector (10, 100) rank 500
+squared norm 13700005 quadratic upper bound -234798558052420445832400
+positive index (zero-based) 16 quadratic lower bound 69401335947054610815397
+Indefiniteness verified.
+signed ledger 3bdba9245c7c87b7c09145b2f37e9f2e7f7aa9f716b6da8d81346680b5f199af sum d -0.004387982106328
+baseline core_17_4_35.bin fbe638bf8c8442774ed59df11d8b74aa4d195b2ab9cac969a9df5d6da1e50c06
+baseline core_17_5_37.bin 3d7c94826daa0cfc268badc527e08742a9d2b234facaf8017a944d30f280553b
+baseline core_17_6_39.bin e79cee686e90646f5bf94a23c2521562934a2c25a4d9c3cfd050201a9eeb5f52
+Omit mixed potential sector (11, 108) rank 500
+squared norm 33389172 quadratic upper bound -12127024393462111714785717
+positive index (zero-based) 413 quadratic lower bound 142365712881642025510963
+Indefiniteness verified.

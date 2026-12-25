@@ -1,0 +1,9 @@
+lambda signs [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+s<0 []
+poly lower, upper, width 0.000147002782350313889571595 0.000147002782684830666666667 3.34516777095071882738929E-13
+violated bounds []
+violated rows []
+exact optimum 0.000147002782350313889571595
+infinite dual tail slack at 132 1.09369927962398844738832
+optimal occupation applied to the fixed signed data 0.0219739744962347168878302
+Polished gap in trillionths 21973974496

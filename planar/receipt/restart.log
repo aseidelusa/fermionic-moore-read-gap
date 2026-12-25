@@ -1,0 +1,15 @@
+Smallest generalized margins, search diagnostics only
+9 71 1.440000062e-06
+10 91 1.531697506e-06
+9 69 1.540234587e-06
+10 89 2.21948178e-06
+9 70 2.490221169e-06
+10 90 2.553459447e-06
+9 72 2.829857548e-06
+8 55 2.864460541e-06
+10 88 2.97687768e-06
+9 68 3.014908473e-06
+8 54 3.034368812e-06
+8 56 3.075902007e-06
+Numerical proposal only. Each sector needs a new eigenvector scan and exact check.
+Active laboratory inequalities 14

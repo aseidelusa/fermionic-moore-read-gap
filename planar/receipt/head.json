@@ -1,0 +1,19 @@
+{
+  "inputs": {
+    "ledger13.json": "3bdba9245c7c87b7c09145b2f37e9f2e7f7aa9f716b6da8d81346680b5f199af",
+    "witness.json": "cee1e446bee368f9432b0f3cf18f30377cd1349eb6cb263b8560af821b3c745b",
+    "ward.json": "df887cc4f1a5547a8d3b40b0d1c861304143c1e159b1dd074cd17fd1960cf675",
+    "updates.npz": "836e112186e9375a6d3e9c5d4b676385481a3c5689af394609dad8363fcca5c3",
+    "calm17h.npz": "7da59a876fa9947b12741aed4c3088c736ab157a4cdddbdb122da345265714ca",
+    "gap_trillionths": 21973974495
+  },
+  "adjusted_npz": "d3be208ee1fa5e4cba3fe5a60fbcc438b075ad7c57ead7470807b08b1a768700",
+  "ward_arrays": "0473e5f11a179dff5414f1d3d618fa9ce3fa7f38aa622230bda8538d6d344037",
+  "gamma": "17733/1000000",
+  "receipt": "c9aed7f0ab7e81328f0241ee4c2037ca685604345e8792bc8f2c6021c5542dc4",
+  "labels": 936,
+  "nonempty": 771,
+  "rank": 196132,
+  "entries": 81754656,
+  "positive": true
+}

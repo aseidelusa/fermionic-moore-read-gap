@@ -1,0 +1,9 @@
+# The signed manifests describe the exact bytes of the downloaded files.
+* -text
+*.md text eol=lf
+*.tex text eol=lf
+*.py text eol=lf
+*.cpp text eol=lf
+*.sh text eol=lf
+*.pdf binary
+*.npz binary

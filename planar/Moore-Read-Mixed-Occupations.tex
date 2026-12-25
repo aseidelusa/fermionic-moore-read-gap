@@ -1,0 +1,375 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\renewcommand{\sfdefault}{lmss}
+\usepackage{amsmath,amssymb,booktabs,microtype,geometry,xcolor,fancyhdr,array}
+\geometry{left=.92in,right=.92in,top=.97in,bottom=.98in,headheight=16pt,headsep=16pt,footskip=30pt}
+\definecolor{ink}{HTML}{172E43}
+\definecolor{sea}{HTML}{00635D}
+\definecolor{pale}{HTML}{ECF5F4}
+\definecolor{rust}{HTML}{974128}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Mixed occupations and a planar Moore--Read gap above 0.02},pdfauthor={Alexander Seidel and Xiang Tang}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\sffamily\bfseries\small QUANTITATIVE ESTIMATES \quad / \quad FERMIONIC MOORE--READ}
+\fancyhead[R]{\color{ink}\sffamily\small v0.2\quad 24 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Planar gap \quad / \quad Mixed occupations and Ward commutators}
+\fancyfoot[R]{\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\large\color{sea}#1\quad}{\fontsize{20}{24}\selectfont\bfseries\color{ink}#2}\par\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\cue}[1]{{\color{rust}\sffamily\bfseries #1}\enspace}
+\newcommand{\callout}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\par\endgroup}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Lift}{\operatorname{Lift}}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\W}{\mathcal W}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\sref}[1]{{\sffamily\small\color{sea}#1}}
+\newcommand{\dm}[1]{{\ttfamily\small #1}}
+\newcommand{\hh}{\hspace{1.5em}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\head{01}{A planar Moore--Read gap above 0.02}
+\textbf{Alexander Seidel and Xiang Tang}\par
+\textit{Mixed occupation matrices and Ward commutators in the eighteen-orbital test.}
+
+\callout{\cue{Theorem} On the planar fermionic lowest Landau level, let $H_N$ be the sum over unordered triples of the orthogonal projector onto internal degree three, with all center powers. Then for every $N$,
+\[
+  \boxed{\displaystyle H_N^2\succeq D_{\ge35}+\frac{21973974496}{10^{12}}\, H_N .}
+\]
+The positive spectrum therefore lies in $[0.021973974496,\infty)$. Here $D_{\ge35}\succeq0$ retains both orders of the disjoint trimer terms at relative power at least 35, with all common-center levels. The proof is computer assisted.}
+
+\sub{What changed}
+After extracting a compact triple, we can remove one more electron. Different choices of the trimer center level and the electron orbital can leave the same total degree behind. We retain the interference between the resulting amplitudes. We also adjust the Ward multipliers. The Ward terms vanish under the center trace, whereas the interference redistributes weight among relative angular momenta.
+
+\begin{center}\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Version & Occupation matrix & Pair tests & Gap bound\\
+\midrule
+v0.1 & Diagonal & $7\le n\le62$ & $0.011399947481$\\
+v0.2 & Real symmetric & $7\le n\le76$ & $0.021973974496$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both calculations use eighteen laboratory orbitals and the same intrinsic cutoffs. The bound improves by $92.76\%$. To isolate the role of interference we also remove only the mixed entries from the new test. Even granting positivity, an optimal repricing with the other data held fixed would give at most $0.018223$ (pages 7 and 10).
+
+\sub{Normalization}
+Work first at finite degree. In oscillator coordinates $z^k/\sqrt{k!}$ let $T_a$ remove the normalized trimer with internal determinant $012$ and center level $a$, so $H=H_N=\sum_a T_a^\dagger T_a$. For $h=\langle\psi,H\psi\rangle>0$, put
+\[
+ G=h^{-1/2}\sum_a |a\rangle T_a\psi,\qquad
+ q=\langle\psi,H^2\psi\rangle/h,\qquad \delta=\langle\psi,D_{\ge35}\psi\rangle/h.
+\]
+$G$ is a unit vector with a distinguished oscillator of mass three. Let $A_p^{(m)}$ remove one spectator at relative level $p$ with a tag of mass $m$, retaining the common center. Write $s_p=\|A_p^{(3)}G\|^2$. By four-electron alternation, $s_p=0$ for $p\in F_0=\{0,1,2,4\}$. We use the normalization and exchange identities of v0.1 throughout.
+\newpage
+\head{02}{The enlarged laboratory inequality}
+Fix $\gamma=17733/10^6$. Keep the unrounded v0.1 laboratory terms $L_4,L_5,L_6$ through electronic degrees $35,37,39$, respectively. For $0\le a\le15$, $0\le k\le17$, write $B_{ak}=c_kT_a$, and let $I_n$ consist of such pairs with $a+k=n$. The finite test on the Fock space of orbitals $0,\dots,17$ is
+\[
+ \mathcal L=\sum_{m=4}^6\Lift L_m+\mathcal W+
+ \sum_a\left(\frac{1-\gamma}{16}+d_a\right)T_a^\dagger T_a
+ -\sum_{n=0}^{32}\ \sum_{\alpha,\beta\in I_n} U^{(n)}_{\alpha\beta} B_\alpha^\dagger B_\beta
+ \succeq 0 .
+\]
+The $U^{(n)}$ are real symmetric with unrestricted signs. Each pair of distinct indices occurs in both orders. The diagonal entries multiply $T_a^\dagger c_k^\dagger c_k T_a$. The operators with $a+k<3$ vanish by alternation.
+
+\sub{Changes that leave the center trace fixed}
+At transition $(m,e)$ take a low generator $w$ of degree $e-1$ in orbitals $0,\dots,16$ and a high generator $z$ of degree $e$ in $0,\dots,17$. Both have $m$ particles. Let $R$ append orbital 17 on the right, giving zero when it is already present. In the occupation basis of the window form
+\[
+ V=|z\rangle\langle w|+|Rz\rangle\langle Rw|,\qquad
+ \mathcal W(V)=-\tfrac12\big([C,V]+[C,V]^\dagger\big),
+\]
+where $C$ is unnormalized center lowering. Extend $V$ by identity on the exterior. The second dyad ensures $Vc_{17}^\dagger=c_{17}^\dagger V$, since $w$ has no particle at 17. Thus the term crossing the window boundary in $C$ commutes with $V$. By the v0.1 trace lemma a full commutator has zero center trace, by telescoping on the active center oscillator of each finite lift. Any real linear combination of these complete expressions is allowed. In the degree $e$ block it pairs the raised low column $C^\dagger w$ with $z$ with positive sign. In degree $e-1$ it pairs $w$ with $Cz$ with negative sign. The appended copies give the same two contributions at degrees increased by 17, with Pauli blocking included.
+
+\sub{One multiplier shared by all four contributions}
+In the divided generator basis let $M$ be the original v0.1 array for a transition. We replace it by
+\[
+ (1+j\,2^{-40})M+\sum_{\nu} l_\nu r_\nu^\top .
+\]
+Use the stored binary64 factors in the order given, with separate rounded multiplications and additions. Truncate each final entry toward zero at 108 fractional bits. This defines an exact dyadic multiplier. The two degrees and the two copies, with and without the top orbital, use the identical value. The added directions are rank one before rounding.
+
+\callout{The certificate rescales 117 of the 640 arrays and adds 839 rank-one terms on 126 arrays. The union comprises 128 transitions. The changes are in \dm{ward.json} and \dm{updates.npz}. Every array keeps its original generators.}
+\newpage
+\head{03}{Tracing a mixed occupation}
+The largest possible orbital of a compact trimer at center level $a$ is $a+2\le17$. Thus both legs of $B_{ak}^\dagger B_{b\ell}$ are complete four-particle columns. Regard them as full columns extended by zero before rotating. The separate rotated components need not have support in the window.
+
+\sub{The sign of the overlap}
+Take common and relative coordinates $(u,v)$ with the trimer and electron coordinates $(\sqrt3 u-v)/2$ and $(u+\sqrt3 v)/2$. For $a+k=n$ define
+\[
+ F_{akp}=[x^p](3-x)^a(1+x)^k,\qquad
+ O_{ak,p}=\frac{3^{(p-a)/2}}{2^n}
+ \sqrt{\frac{p!(n-p)!}{a!k!}}\,F_{akp}\quad(0\le p\le n).
+\]
+This follows by expanding the normalized monomial in the new variables. Antisymmetrization commutes with the common oscillator. Its trace forces $n-p=n-p'$ and therefore $p=p'$ even on a mixed dyad. The v0.1 center factor for four particles is $3/4$. Consequently the contribution moved to the right of the inequality is $+\sum_p v_ps_p$, where
+\[
+ v_p=\frac34\sum_{n\ge p}\ \sum_{\alpha,\beta\in I_n}
+ U^{(n)}_{\alpha\beta} O_{\alpha,p} O_{\beta,p}.
+\]
+Orthogonality gives $\sum_p v_p=(3/4)\sum_n\tr U^{(n)}$. Mixed terms redistribute this weight among angular levels without changing the sum.
+
+\sub{An exact rational encoding}
+In \dm{ledger13.json}, $d_a$ and the diagonal of $U$ have denominator $10^{15}$. For $a<b$ the row $(a,k,b,\ell,C)$ in \dm{off108} specifies the off-diagonal entry by
+\[
+ \frac C{2^{108}}=U^{(n)}_{ak,b\ell}\sqrt{\frac{a!k!b!\ell!}{4\,3^{a+b}}}.
+\]
+This is the divided Slater coefficient after extracting the shuffle signs and Vandermonde columns. In $v_p$ the two orders together therefore contribute the rational number
+\[
+ \frac C{2^{108}}\,
+ \frac{3^{p+1}p!(n-p)!}{4^n a!k!b!\ell!}\,F_{akp}F_{b\ell p}.
+\]
+There are 1,480 unordered pairs, of which 1,472 have nonzero stored coefficient.
+
+\callout{Apply $(3/N)\ct_N$ to the full positive laboratory sum extended by identity outside the window. Each $T_a^\dagger T_a$ gives $H$, and $\mathcal W$ disappears. Combining with the v0.1 square expansion gives, for $d=\sum_a d_a$,
+\[
+ q\ge\delta+\gamma-d+\sum_{p=0}^{32}v_ps_p
+ -\sum_{p\ge33}\frac{8p^2-12p+1}{(-3)^p}s_p
+ +\sum_{n\ge35}\tr(K(n)Y_n).
+\]
+Here $K(n)$ is the signed pair exchange and $Y_n$ its unordered density on page 6.}
+\newpage
+\head{04}{All one-electron creation rows}
+Let $F$ have a tag of mass $m>1$ and $\ell$ alternating spectators. Write $s_j(F)=\|A_j^{(m)}F\|^2$, so $\sum_j s_j(F)=\ell\|F\|^2$. A row $B_b=\sum_{a,k}b_{ak}c_k^\dagger\langle a|$ first consumes the tag. Start with finite $b$. Apply the center reduction with numerator $m$ to $B_b^*B_b$ and average over rotations. Anticommutation gives
+\[
+ \sum_j [x^j]W_b(x)\,s_j(F)\le\|b\|^2\|F\|^2,\qquad
+ W_b(x)=\langle b,R_m(x)b\rangle,
+\]
+\[
+ R_m(x)_{ak,dl}=\frac m{m+1}
+ \langle a,l|\textstyle\sum_j x^j\Pi_j|d,k\rangle .
+\]
+Here $\Pi_j$ is the tag--electron relative projector. The diagonal term traces only the tag. The crossed term traces the two masses, exchanging the two electron indices. Rotation averaging removes the unequal total degrees and preserves the diagonal target.
+
+\sub{A simultaneous diagonalization}
+Set $r=m^{-1/2}$ and $c=\sqrt{1-r^2}$. In normalized Bargmann variables, define $S_r$ by its kernel
+\[
+ S_r(u,v;\bar U,\bar V)=c\exp\{ruv+c(u\bar U+v\bar V)-r\bar U\bar V\}.
+\]
+Its adjoint kernel is $S_{-r}$. For $0\le z\le1$ direct composition gives the following kernel of $S_r(I\otimes z^{\mathsf N})S_r^*$, where $\mathsf N$ counts oscillator quanta,
+\[
+ \frac{c^2}{1-r^2z}
+ \exp\!\left(\frac{c^2(u\bar U+zv\bar V)+r(1-z)(uv+\bar U\bar V)}
+ {1-r^2z}\right).
+\]
+Indeed, integrate $S_r(u,v;\bar a,\sqrt z\,\bar b)\overline{S_r(U,V;\bar a,\sqrt z\,\bar b)}$ against two standard complex Gaussian measures. Integrating $a$ contributes $\exp((cu-r\sqrt z\,\bar b)(c\bar U-r\sqrt z\, b))$. The remaining Gaussian has precision $1-r^2z>0$. Absolute convergence of the original integral follows from $2r\sqrt z\,|ab|\le r(|a|^2+|b|^2)$ with $r<1$. At $z=1$ the identity kernel results for both signs of $r$, proving unitarity on the dense span of coherent vectors and then by extension.
+
+The relative scaling $x$ has one-particle matrix with diagonals $(m+x)/(m+1),(1+mx)/(m+1)$ and off-diagonal $\sqrt m(1-x)/(m+1)$. Interchanging $v$ and $\bar V$ in its exponential kernel effects the crossing above. Substitution of $z=(1+mx)/(m+x)$ gives, for $0\le x<1$,
+\[
+ R_m(x)=\frac m{m+x}S_r(I\otimes z^{\mathsf N})S_r^* .
+\]
+\callout{Every angularly averaged creation price is therefore a sum $\sum_{t\ge0}\lambda_t L_t(x)$, where
+\[
+ L_t(x)=\frac m{m+x}\left(\frac{1+mx}{m+x}\right)^t,\qquad
+ \lambda_t=\|(I\otimes\langle t|)S_r^*b\|^2,\qquad \sum_t\lambda_t=\|b\|^2 .
+\]
+Each $L_t$ is realized by $b=S_r|0,t\rangle$. On $|x|=1$, $|L_t(x)|\le m/(m-1)$ uniformly in $t$. Thus the coefficients are uniformly bounded, and finite row approximation extends the inequality to square-summable $b$.}
+\newpage
+\head{05}{From creation rows to polynomial prices}
+For a polynomial $W(x)=\sum_{j=0}^{P-1} h_jx^j$ define
+\[
+ \Lambda_m(W)(z)=\frac{m^2-1}{m(m-z)}\,
+ W\!\left(\frac{mz-1}{m-z}\right).
+\]
+\callout{\cue{Occupation lemma} If all Taylor coefficients of $\Lambda_m(W)$ at zero are nonnegative, then
+\[
+ \sum_j h_j s_j(F)\ \le\ \frac{m+1}{m}W(1)\|F\|^2 .
+\]
+The coefficients $h_j$ themselves may have either sign.}
+
+Indeed, the inverse substitution from page 4 gives $W=\sum_t\lambda_t L_t$ with $\lambda_t=[z^t]\Lambda_m(W)$. This power series for $\Lambda_m(W)$ converges absolutely at one since $m>1$. The uniform coefficient bound on page 4 and $\sum s_j(F)<\infty$ justify summing the row inequalities, and $\sum\lambda_t=\Lambda_m(W)(1)$. In particular the factor is $4/3$ for $G$ and $5/4$ after marking one more electron.
+
+\sub{Checking the entire Taylor series}
+Use $R_{tj}^{(m)}=[y^t](m^2y-1)^j/(1-y)^{j+1}$. Expanding $m^2y-1=(m^2-1)y-(1-y)$ gives
+\[
+ R_{tj}^{(m)}=\sum_{i=0}^{\min(t,j)}(-1)^{j-i}(m^2-1)^i\binom ji\binom ti ,
+\qquad
+ \sum_j m^{P-1-j}h_j R_{tj}^{(m)}
+ =\frac{m^{t+P+1}}{m^2-1}[z^t]\Lambda_m(W).
+\]
+The left side is a polynomial in $t$ of degree at most $P-1$, say $H(t)$. Check $H(t)\ge0$ for $0\le t<T=2P+4$ and all $\Delta^iH(T)\ge0$ for $0\le i<P$. Newton's formula $H(T+n)=\sum_i\binom ni\Delta^i H(T)$ covers every remaining integer $n\ge0$. These are sufficient finite tests. The dual argument on page 7 uses only necessary Taylor constraints. For mass three the fixed-degree calculation with $P=77$ checks 158 individual coefficients and 77 forward differences.
+
+\sub{Which quantities are optimized}
+The angular pair certificate on page 6 supplies costs $w_p$ independently of the laboratory. We use 130 mixed packets, 409 nonnegative binomial coefficients and mass-four polynomials. The mixed entries of $U$ in the laboratory are additional variables. They change the residual $b_p=w_p-v_p$, with $v_p$ given on page 3 and $b_p=0$ beyond 76. At mass three we seek
+\[
+ h_p\ge b_p\quad(p\notin F_0),\qquad [z^t]\Lambda_3(W)\ge0\quad(t\ge0).
+\]
+We minimize the cost $4W(1)/3$ while moving the laboratory variables. After fixing those variables we solve this last price problem exactly. Since $s_p$ vanishes on $F_0$, no lower bounds on $h_p$ are needed at those four indices.
+\newpage
+\head{06}{The pair matrices and their common cost}
+Take $M=76$. Write $g_i=A_i^{(3)}G$ and let $Y_n$ be the unordered pair density in odd internal powers at relative total degree $n$. If $P_n$ rotates to sequential order, then
+\[
+ s_{n-i}(g_i)=2(P_nY_nP_n^*)_{ii},\qquad
+ \operatorname{ran}Y_n\subseteq
+ \mathcal U_n:=\ker (P_n)_{\{0,1,2,4\},:}.
+\]
+Indeed each pair is removed in two orders and $g_i=0$ at the four indicated levels. Five-electron alternation forces $n\ge7$. We use the same rotations and signs as in v0.1, Section 3.
+
+\sub{Mixed creation and annihilation rows}
+In each packet choose $b,R$, indices $i$ with $0\le I_i=i-b\le R$, and a rational matrix $F$. Put $V=FF^\top$. For mode $f$ use $0\le a\le R-I_i$, and for mode $g$ only $a=0$. If $U_{ia}$ removes the tag and one electron at relative level $i$ and common level $a$, take the Gram of
+\[
+ \sqrt{4/3}\sum_a x_i(a)c^\dagger_{I_i+a}U_{ia},
+ \qquad x_i(a)^2=\frac{3^i(I_i+a)!}{i!(I_i!)^2a!\,4^a},
+ \qquad x_i(a)>0 .
+\]
+The canonical anticommutation relations give a diagonal term that costs $V_{ii}\sum_a x_i(a)^2s_i$ after the center trace. The subtracted crossed term is bounded above by the sum over $i$. We use the v0.1 formula for this term, allowing any $b+2R\le M$. The two orders have common level $i+j-b-n+a+a'$. Its nonnegativity forces $n\le b+2R$, so no signed contribution above $M$ is lost. Write $C_n$ for the sum of the crossed matrices, with the positive sign in the test below.
+
+More explicitly, let $O(i,a;k)$ be the real overlap of laboratory levels $(a,k)$ on masses $(4,1)$ with relative level $n-i$ and the forced common level. Use the axis pointing toward the last electron and set the overlap to zero if a level is negative. A packet adds $P_n^*ZP_n$ to $C_n$, where
+\[
+ Z_{ij}=\tfrac85 V_{ij}\sum_{a,a'}x_i(a)x_j(a')
+ O(i,a;I_j+a')O(j,a';I_i+a).
+\]
+Exchanging the two created indices gives this order. The factor is $2(4/3)(3/5)$ from ordered removal, row normalization and the five-body trace.
+
+\sub{Additional diagonal terms}
+For nonnegative $u_{it}$ and polynomials $W_i$ passing the lemma at mass four, set
+\[
+ D_i^n=\sum_t u_{it}B(4,t,n-i)+[x^{n-i}]W_i,\qquad
+ B(m,t,j)=\binom tj\frac{m^{j+1}}{(m+1)^{t+1}}
+\]
+with $B=0$ outside $0\le j\le t$. We require $\deg W_i\le M-i$. Applying the lemma and the binomial capacities to $g_i$ costs $(\sum_tu_{it}+\frac54 W_i(1))s_i$. The binomial terms outside the test range are nonnegative. Denote all the costs on this page by $\sum_i w_i s_i$.
+
+\callout{With $K_{\rm tail}(n)=K(n)\mathbf1_{n\ge35}$, the exact tests are
+\[
+ K_{\rm tail}(n)+C_n+2P_n^*\operatorname{diag}(D_i^n)P_n\succeq0\quad\text{on }\mathcal U_n,\quad 7\le n\le M .
+\]
+Tracing against $Y_n$ and summing gives a lower bound of $-\sum_p w_p s_p$ for the pair exchange over $35\le n\le76$. The zero targets below 35 are essential.}
+\newpage
+\head{07}{Exact pricing with no degree cutoff}
+For fixed $b$ put
+\[
+ R_{tp}=3^{76-p}\sum_{i=0}^{\min(t,p)}(-1)^{p-i}8^i\binom pi\binom ti .
+\]
+For any polynomial price of any degree, $(Rh)_t=3^{t+78}[z^t]\Lambda_3(W)/8$. The same formula holds for every feasible finite-cost mixture of the rows on page 4. Indeed, $h_p\ge0$ past 76. As $x\uparrow1$, the mixture has a finite limit by $\sum\lambda_t<\infty$ and $|L_t(x)|\le1$ for $0\le x\le1$. Monotone convergence of the tail gives $h\in\ell^1$ and $W(1)=\frac34\sum\lambda_t$. The inverse substitution maps the open disk to itself. Each fixed row $R_{tp}$ decays exponentially up to a polynomial in $p$, so the coefficient identity follows by absolutely convergent expansion near zero.
+
+\sub{Two rational linear systems}
+For the new laboratory let
+\[
+ I=\{0,1,2,3,5,32,38,44,45,53\},\qquad J=\{0,1,2,4,9,21,34,35,60,72\}.
+\]
+Take $h_p=b_p$ off $J$, then solve $(Rh)_I=0$ for $h_J$. Independently solve
+$R_{I,J}^\top y=\frac43\mathbf1$. The program \dm{duality.py} checks both systems over the rationals, $h_p\ge b_p$ off $F_0$, the full Taylor test, $y\ge0$, and
+\[
+ \sigma_p=\frac43-\sum_{t\in I}y_tR_{tp}\ge0,\qquad
+ \sigma_p=0\quad (p\in J).
+\]
+Check $0\le p\le131$ directly. At $p=132$ replacing all subtracted terms by absolute values still leaves slack greater than $1.09$. Thereafter every absolute summand decreases with ratio $(p+1)/(3(p+1-i))\le133/(3\cdot80)<1$, since $i\le53$.
+\callout{For every competing price $\widetilde h$ we have
+\[
+ \frac43\sum_p\widetilde h_p=\sum_p\sigma_p\widetilde h_p+
+ \sum_{t\in I}y_t(R\widetilde h)_t\ge\sum_p\sigma_pb_p=\frac43\sum_p h_p .
+\]
+The two systems give equality. A polynomial of degree at most 76 attains the minimum $C_* = 0.00014700278235031388957\ldots$.}
+
+\sub{Removing the mixed entries}
+Keep every other coefficient fixed and reset $U_{\alpha\beta}=0$ for $\alpha\ne\beta$. For this changed $b$ use
+\[
+ \begin{aligned}
+ I'&=\{0,1,2,4,5,6,7,12,13,14,15,16,18,20,21\},\\
+ J'&=\{0,1,2,3,4,7,8,9,10,11,12,16,20,31,38\}.
+ \end{aligned}
+\]
+The same proof, checked in \dm{ablation.py}, now gives a minimum of $0.00389887009410694056\ldots$. The absolute-value test already works at $p=77$ since $\max I'=21$. This comparison optimizes the price for the fixed residual only.
+\newpage
+\head{08}{Combining the estimates}
+The pair test on page 6 and the bound on the single exchange give
+\[
+ q\ \ge\ \delta+\gamma-d-\sum_{p=0}^{76}b_p s_p-R_1-R_2
+ \ \ge\ \delta+\gamma-d-C_*-R_1-R_2.
+\]
+Indeed $s_p\ge0$ and the four free levels vanish. The bound on page 5 applies to the optimal $h_p$ from page 7. This step uses the same $G$ in the laboratory reduction and in both subsequent marks.
+
+\sub{Two tails}
+The v0.1 estimates $s_p\le4(p+1)/3$, $\tr Y_n\le5(n+1)^2/12$ and $\|K(n)\|\le(n^2/2)(2/3)^{n-3}$ for $n\ge35$ give the geometric bounds
+\[
+ R_1=\frac{32\cdot34^3}{3^{34}}\left(1-\frac{35^3}{3\cdot34^3}\right)^{-1},\qquad
+ R_{2,\ge121}=\frac{5\cdot121^2\cdot122^2}{24}
+ \left(\frac23\right)^{118}
+ \left(1-\frac23\left(\frac{122}{121}\right)^4\right)^{-1}.
+\]
+For $77\le n\le120$ put $L=77$ and $\pi_L(t)=e^{-L}L^t/t!$. Use a pair of internal power $j=1,3$ with center in the vacuum, displaced from the marked trimer by $w$ with $|w|^2=5L/6$. The two annihilator norms are bounded by $1,\sqrt2$, respectively, since the first is a single Slater and the second a normalized combination of two Slaters. Common displacement acts by a one-particle unitary on each electron and preserves the norms. The coherent trimer bra at $\sqrt3 z$ and displaced pair at $\sqrt2(z+w)$ have relative amplitude $\sqrt{6/5}\,w$. Integrating $3\,d^2z/\pi$ resolves the common center with factor $3/5$. Averaging the angle of $w$ eliminates unequal relative powers. On the right the remaining norm integral is $3\int\|(\langle\sqrt3 z|\otimes I)G\|^2\,d^2z/\pi=1$. Hence
+\[
+ \frac35\sum_{n\ge j}\pi_L(n-j)Y_n(j,j)\le c_j,\qquad c_1=1,\quad c_3=2 .
+\]
+For each $n$ in the band, \dm{coherent\_tail.py} checks that adding nonnegative diagonal entries $e_{jn}$ on these two modes makes $K(n)$ positive semidefinite by testing its diagonals and determinant. Thus we may use
+\[
+ R_2=R_{2,\ge121}+\sum_{j=1,3} c_j\max_{77\le n\le120}
+ \frac{e_{jn}}{(3/5)\,\underline\pi_L(n-j)} .
+\]
+Here $\underline\pi_L$ uses the upper bound for $e^L$ given by its series through 200 plus twice term 201, valid by the ratio test.
+
+\callout{The exact rational evaluation gives
+\[
+ \begin{aligned}
+ \gamma-d&=0.022120982106328,\\
+ R_1+R_2&<0.000000004827743,\qquad
+ \gamma-d-C_*-R_1-R_2>0.021973974496234 .
+ \end{aligned}
+\]
+For $h=0$ every trimer removal vanishes. At fixed $N$, boundedness gives the operator inequality by density, and the spectral theorem gives the gap.}
+\newpage
+\head{09}{The positivity proof}
+We use the \href{https://github.com/aseidelusa/fermionic-moore-read-gap/tree/v0.1}{\textsf{v0.1}} source included in this repository. Its \dm{ideal4.py} constructs the three unrounded laboratory cores by exact center-vacuum tests. Their center traces are $m/3$ times the intrinsic union terms in the specified ranges. The supplement uses the v0.1 verifier \dm{shadow4.main} with a new laboratory loader in \dm{offdiag.py}. It replaces the original scalar pricing step in full.
+
+\sub{Why the principal matrices suffice}
+At each particle count and degree, let $A$ have columns $T_a^\dagger|R\rangle$ with $R$ a spectator determinant. Both legs of each new term are in this span. For instance, after fixing all but the marked spectator, the two legs are $T_a^\dagger c_k^\dagger|S\rangle$ and $T_b^\dagger c_\ell^\dagger|S\rangle$. The v0.1 lowering and raising argument applies to every Ward generator individually. Thus the full matrix has the form $A_0 X A_0^*$ for a basis $A_0$ of the span. A principal test on rows where $A_0$ restricts invertibly is equivalent by congruence. The verifier checks the selected ranks, including any needed upper bounds on the full frame.
+
+\sub{Error enclosure}
+For a sorted four-orbital determinant $S$, the column at $(a,k)$ vanishes unless $k\in S$ and $\sum S=3+a+k$. In divided coordinates it is then
+\[
+ (-1)^{\#\{i\in S:i>k\}}\ \nu(S\setminus\{k\})\sqrt{a!k!/(2\cdot3^a)},
+ \qquad \nu(T)=\prod_{\substack{i,j\in T\\i<j}}(j-i).
+\]
+Indeed, the trimer is the Vandermonde column and the electron is appended on the right. For a fixed complementary determinant, lifting the four-body term introduces the same spectator sign rule on each leg, and the product of the complementary orbital factorials in divided coordinates. By page 3 a mixed product, including its coefficient, is an integer in units of $2^{-108}$. At most four diagonal occupation floors join the core floor at a four-body entry.
+
+Write $B$ for the exact selected matrix after v0.1 diagonal scaling and multiplication by $2^{78}$. The scaling dominates the factorials of the unchanged spectator set. Each entry has at most $\sum_{j=3}^6\binom{18}{j}$ lifted terms, so the incoming error is bounded by $5\cdot 2^{-30}\sum_{j=3}^6\binom{18}{j}<1$. The final floor costs less than another unit. At rank $r$, subtracting $3rI$ gives the integer matrix $A_*$ with
+\[
+                  A_*\preceq B\preceq A_*+6rI
+\]
+by the row sum bound. The Ward terms use their exact defining dyadics throughout.
+
+\callout{The test constructs a triangular integer matrix $C$ using a floating-point proposal. It checks all diagonal entries of $C$ are nonzero and verifies strict diagonal dominance with positive diagonal of $C^\top A_*C$ by integer arithmetic. This proves $B\succ0$ on every selected nonempty block. Empty spans give zero.}
+\newpage
+\head{10}{What each enlargement contributes}
+\sub{Two tests with the other variables held fixed}
+In each row below we delete just the indicated terms. The vectors $z$ are listed in \dm{trialward.py}. For the modified block, with the notation of page 9, the following upper bounds are exact integers.
+\begin{center}\small
+\begin{tabular}{@{}lccr@{}}
+\toprule
+Deletion & $(m,d)$ & Rank & $z^\top(A_*+6rI)z$\\
+\midrule
+Additive Ward terms & $(10,100)$ & 500 & $-234798558052420445832400$\\
+Mixed occupations & $(11,108)$ & 500 & $-12127024393462111714785717$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus each deletion breaks laboratory positivity. The first retains the scalar Ward factors. The second retains the entire new Ward sum. There is a separate obstruction in the second case. Even granting laboratory positivity, the price on page 7 would leave only $0.018222107184478\ldots$ after the two tails. These tests give no upper bound on a reoptimized laboratory or on the physical gap.
+
+\sub{How the witness was found}
+For a sector vector $y$, put $u_\alpha=B_\alpha y$, with $B_\alpha$ as on page 2. Before rounding, a variation of one symmetric mixed entry changes the sector form by $-2\operatorname{Re}\langle u_\alpha,u_\beta\rangle\,\Delta U_{\alpha\beta}$. A Ward transition contributes a bilinear form in the two generator projections. We used their outer products at low generalized eigenvectors to propose new directions and evaluated all neighboring copies of each proposal. Linear inequalities from the eigenvectors relative to $AA^*$ on the selected rows were combined with the polynomial constraints and a quadratic penalty on the step. A common increase $\varepsilon$ of all $d_a$ adds $\varepsilon AA^*$ to each test, at cost $16\varepsilon$. This gave a simple final adjustment before exact verification.
+
+\sub{Scope of the replay}
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Test & Count\\
+\midrule
+Laboratory labels / nonempty blocks & 936 / 771\\
+Sum of ranks / largest rank & 196,132 / 1,611\\
+Upper triangular entries & 81,754,656\\
+Angular matrices / positive restricted pivots & 70 / 1,191\\
+Mixed packets / crossed terms & 130 / 36,417\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two angular programs use opposite rotations and distinct rational matrix tests. The stored decimal price yields $0.021973974495$. The exact systems on page 7 improve the last reported digit. A separate direct Slater check compares 70,380 entries and verifies 6,112 pivots on 292 full principal matrices and submatrices of the other 479 nonempty blocks.
+
+\callout{Run \dm{bash verify.sh /path/to/calm17h.npz 3} at the repository root with the original v0.1 witness. The planar README gives separate commands for the additional checks \dm{trialward.py} and \dm{spotcheck.py}.}
+\end{document}

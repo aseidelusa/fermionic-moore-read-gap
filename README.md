@@ -1,61 +1,93 @@
 # The fermionic Moore–Read spectral gap
 
-**Alexander Seidel and Xiang Tang**
+**Alexander Seidel and Xiang Tang** · v0.2
 
-[Read the December 24 proof notes (PDF)](Fermionic-Moore-Read-gap.pdf) · [LaTeX source](Fermionic-Moore-Read-gap.tex) · [Verifier](verify.sh) · [Verification output](verification.txt)
+[Planar proof (PDF)](planar/Moore-Read-Mixed-Occupations.pdf) · [Spherical proof (PDF)](sphere/Moore-Read-Spherical-Gap.pdf) · [Original proof (PDF)](v0.1/Fermionic-Moore-Read-gap.pdf) · [Run the checks](#reproduce-the-finite-checks) · [Provenance](PROVENANCE.md)
 
-Theorem 1 of *A uniform gap for the planar fermionic Moore–Read Hamiltonian* gives a lower bound of **0.011399947481** on the positive spectrum, uniformly in particle number and angular momentum in the planar fermionic lowest Landau level.
+The fermionic Moore–Read parent Hamiltonian penalizes the closest approach allowed to three spin-polarized electrons in the lowest Landau level. We take the penalty for each unordered triple to be one. We prove a positive lower bound on the energy of any excitation orthogonal to the entire zero-energy space. The bound is uniform in particle number, on the plane and on the sphere.
 
-For each unordered triple $I$, let $P_I$ be the orthogonal projector onto relative degree three, with the identity on the triple's center of mass. Set $H_N=\sum_{|I|=3} P_I$. We obtain
+The two geometries differ in the numerical information we obtain.
+
+| Geometry | Lower bound on the positive spectrum |
+| --- | --- |
+| Plane, every particle number and angular momentum | **0.021973974496** |
+| Sphere, lower limit as the flux increases, uniformly in particle number | **0.021973974496** |
+| Sphere, every flux and every allowed particle number | **A uniform positive constant** |
+| Sphere, flux at least $10^{22}$ | $1/50$ |
+| Sphere, flux 2 through 17 | Strictly greater than $1/3$ by exact finite tests |
+
+The spherical result includes the Moore–Read sequence $L=2N-3$ for even $N$. The explicit estimate for the intermediate fluxes is much weaker. Whether $1/50$ holds at **every** flux is left open.
+
+## The operator inequalities
+
+On the plane, $H_N$ is the sum of the orthogonal projectors onto relative degree three, with the identity on the trimer center. On the sphere at flux $L$, each projector selects the spin $(3L-6)/2$ subspace of the antisymmetric three-electron space. In the respective geometries we obtain
 
 $$
-H_N^2 \succeq D_{\ge 35} + \frac{11399947481}{10^{12}} H_N.
+H_N^2 \succeq D_{\ge 35} + 0.021973974496\,H_N ,
 $$
 
-The term $D_{\ge 35}$ retains ordered pairs of disjoint triple contacts at relative angular momentum at least 35 between their centers. It is a sum of squares. Thus every positive eigenvalue $E$ satisfies $E^2\ge 0.011399947481 E$. The zero-energy space may be degenerate. This result concerns the plane.
+$$
+H_{N,L}^2 \succeq D_{\ge 35}^{L}
+ + \left(0.021973974496-\frac{10^{19}}{L}\right)H_{N,L}
+ \qquad (L\ge 2).
+$$
 
-Why do eighteen orbitals suffice? After removing one triple we keep track of its center and of the electrons left behind, the spectators. A positive operator on eighteen laboratory orbitals acts by the identity on all exterior modes. Tracing out the collective center of mass then gives an inequality for arbitrary particle number. A separate estimate bounds the exchange terms at high relative angular momentum.
+The two $D$ terms are positive semidefinite. They retain the ordered disjoint triple contacts at relative trimer angular momentum or spin deficit at least 35. Dropping them gives the corresponding bounds on positive eigenvalues. On the sphere there are only $L+1$ one-particle orbitals, so below any fixed flux threshold there are only finitely many nontrivial spectra. Page 15 of the [spherical note](sphere/Moore-Read-Spherical-Gap.pdf) also gives an explicit, very small constant for this finite range.
 
-For the argument in the browser, start with [the theorem and its proof](THEOREM.md). The supporting notes cover the [center-of-mass trace](CENTER.md), [exchange kernels and occupation bounds](PLAIN.md), [finite matrices and their verification](SHADOW.md), [orbital transformations](SECTOR.md) and [refined pair tail](PAIRWEIGHTS.md).
+## How eighteen orbitals suffice
+
+Removing a compact triple leaves its center and the remaining electrons, which we call spectators. For fixed particle number the total number of spectators is known, but their occupations relative to the triple carry considerably more information. The Pauli principle bounds suitable combinations of those occupations independently of how many electrons are present.
+
+One can resolve the trimer center in orbital $a$ and remove a further electron in orbital $k$. Different choices of $(a,k)$ with the same sum can leave the same state behind. In v0.2 we retain the interference between these alternatives. It survives tracing out the common center and changes the weight assigned to each relative angular momentum. The [planar note](planar/README.md) explains the improvement from the [v0.1 bound](v0.1/THEOREM.md) of 0.011399947481.
+
+The finite operator inequality acts on eighteen orbitals and extends by the identity on all exterior modes. Thus the estimate applies to arbitrary electron configurations outside the eighteen orbitals as well. For the [spherical transfer](sphere/README.md) it matters that the finite operators have a compact triple on both sides. This allows us to estimate the errors after lifting them to arbitrary particle number in units of the energy itself.
 
 ## Reproduce the finite checks
 
-**Obtain the witness separately.** Download [calm17h.npz](https://github.com/aseidelusa/fermionic-moore-read-gap/releases/download/v0.1/calm17h.npz) under **Assets** in [v0.1](https://github.com/aseidelusa/fermionic-moore-read-gap/releases/tag/v0.1). Save the file outside the checkout. It has 651,025,906 bytes. The source archives contain the verifier and the [witness checksum](calm17h.npz.sha256). A full verification also requires the NPZ file. The verifier checks its size and SHA-256 digest before reading it. The [release candidate](https://github.com/aseidelusa/fermionic-moore-read-gap/releases/download/v0.1-rc.1/calm17h.npz) supplies a byte-identical copy.
+**One external file is required for a full replay.** Download [calm17h.npz from v0.1](https://github.com/aseidelusa/fermionic-moore-read-gap/releases/download/v0.1/calm17h.npz). An existing copy with the same [SHA-256 digest](calm17h.npz.sha256) works unchanged. The verifier checks all 651,025,906 bytes before using the file. The adjusted witness is reconstructed locally from this file and the small updates in the repository.
 
-We tested on x86-64 Linux with Bash, GNU core utilities, g++ with C++17 support, the GMP development libraries (including gmpxx), and CPython 3.12. Use a filesystem that permits loading a compiled shared library. From the repository root, with the virtual environment and witness outside that directory, run
+Use x86-64 Linux, Bash, GNU core utilities, g++ with C++17 support, the GMP development libraries including gmpxx, and CPython 3.12. Choose a scratch filesystem with several GB available that permits loading a compiled shared library. From the repository root, with the downloaded witness and virtual environment outside the source tree, run
 
-```sh
+```bash
 python3.12 -m venv ../mr-check-env
 source ../mr-check-env/bin/activate
 python -m pip install -r requirements.txt
-bash verify.sh /path/to/calm17h.npz 4
+bash verify.sh /path/to/calm17h.npz 3
 ```
 
-Replace the witness path with the actual location. The last argument specifies the number of workers. Reduce it if memory is limited. The script uses a fresh private directory under `TMPDIR` (default `/tmp`) and prints its location. It leaves the log, intermediate matrices and receipts there for inspection. To check only the files in the checkout, use `bash verify.sh --integrity`.
+Replace the example path with the location of the downloaded file. The last argument is the number of workers. Use one or two on machines with limited memory. The script prints a fresh working directory under `TMPDIR` (default `/tmp`) and leaves the logs and intermediate data there. No optimizer or second checkout is needed.
 
-A successful full run exits with status zero and prints
+A complete run exits successfully after printing
 
 ```text
-Verified H_N^2 >= D_{>=35} + 11399947481/1000000000000 H_N
+Verified H_N^2 >= D_{>=35} + 21973974496/1000000000000 H_N
 ```
 
-The programs reconstruct the finite operators, check all 936 sectors (771 nonempty), and bound the omitted exchanges. Floating point proposes changes of basis. Integer and rational tests with explicit rounding allowances establish the sign. No optimization software is required. The analytical reductions are in the proof notes and remain open to independent review.
+and, after the spherical checks,
 
-| Treatment of the pair tail | Total deduction from 0.017733 | Certified lower bound |
-| --- | ---: | ---: |
-| Geometric estimate from degree 63 | 0.006648319946 | 0.011084680054 |
-| Three bands through 120 and geometric estimate from 121 | 0.006333052519 | 0.011399947481 |
+```text
+v0.2 finite checks passed. See the two proof notes for the analytical implications.
+```
 
-Each row uses the same finite inequality. The second row replaces the first tail estimate. The small inputs are [ledger13.json](ledger13.json), [pay_37_50_fg.json](pay_37_50_fg.json) and [t53.json](t53.json).
+Three partial checks are available without the external witness.
 
-## Provenance and citation
+| Command | Scope |
+| --- | --- |
+| `bash verify.sh --integrity` | SHA-256 checks of the distributed source, data and documents |
+| `bash verify.sh --angular 3` | Both angular tests, rational occupation estimates and the fixed-data comparison. Python standard library only |
+| `bash verify.sh --small 3` | Reconstruct the spherical Hamiltonians through flux 17 and run a second spectral check through flux 12. Requires NumPy and python-flint |
 
-See [PROVENANCE.md](PROVENANCE.md) for the chronology and original file digests, [SHA256SUMS](SHA256SUMS) for the distributed files, and [CITATION.cff](CITATION.cff) for citation metadata.
+Floating point proposes changes of basis. Integer and rational inequalities with explicit error allowances certify the signs. The programs check the finite steps of the proofs. To reproduce only the original v0.1 calculation, run `bash v0.1/verify.sh /path/to/calm17h.npz 3`. The analytical reductions are given in the notes and remain open to independent review.
 
-This joint work builds on the [Seidel–Tang spectator formalism](https://github.com/aseidelusa/laughlin-spectator-formalism). The [bosonic Moore–Read result](https://github.com/aseidelusa/bosonic-moore-read-gap) is treated separately. We used AI assistance in the research, implementation and preparation of the proof notes. We welcome independent review.
+## Reading and citing this version
 
-> Alexander Seidel and Xiang Tang, *A uniform gap for the planar fermionic Moore–Read Hamiltonian*, proof notes, December 24, 2026, Theorem 1. Version v0.1.
+- [Planar supplement](planar/README.md) · [TeX](planar/Moore-Read-Mixed-Occupations.tex) · [Verification records](planar/receipt/)
+- [Spherical supplement](sphere/README.md) · [TeX](sphere/Moore-Read-Spherical-Gap.tex) · [Small-flux checks](sphere/small/)
+- [Complete v0.1 distribution](v0.1/) · [Center trace](v0.1/CENTER.md) · [Exchange kernels](v0.1/PLAIN.md) · [Laboratory construction](v0.1/SHADOW.md)
+- [Provenance and original checksums](PROVENANCE.md) · [Citation metadata](CITATION.cff) · [Distribution checksums](SHA256SUMS)
 
-## Licenses
+Alexander Seidel and Xiang Tang, *The fermionic Moore–Read spectral gap*, v0.2. Please identify the version used. The [v0.1 archive](https://doi.org/10.5281/zenodo.25609557) documents the earlier planar proof.
 
-The Python, C++ and shell programs are licensed under [MIT](LICENSE-MIT). The original research documents and supporting data, including the witness, are licensed under [CC BY 4.0](LICENSE-CC-BY-4.0). See the [licensing notice](LICENSE.md) for details.
+This joint work builds on our [Laughlin spectator formalism](https://github.com/aseidelusa/laughlin-spectator-formalism). The [bosonic Moore–Read problem](https://github.com/aseidelusa/bosonic-moore-read-gap) is treated separately. We used AI assistance in the research, implementation and preparation of these notes.
+
+The software is licensed under [MIT](LICENSE-MIT). Original research documents and supporting data, including the witness, are licensed under [CC BY 4.0](LICENSE-CC-BY-4.0). See [LICENSE.md](LICENSE.md) for scope.

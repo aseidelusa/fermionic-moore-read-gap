@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite Alexander Seidel and Xiang Tang and the version used. For the planar lower bound see Theorem 1 of the December 24 proof notes."
+message: "Please cite Alexander Seidel and Xiang Tang, The fermionic Moore–Read spectral gap, and the version used."
 title: "The fermionic Moore–Read spectral gap"
 type: software
 authors:
@@ -7,20 +7,22 @@ authors:
     given-names: Alexander
   - family-names: Tang
     given-names: Xiang
-version: "0.1"
-date-released: "2026-12-24"
+version: "0.2"
 url: "https://github.com/aseidelusa/fermionic-moore-read-gap"
-# See LICENSE.md for the scope of the MIT and CC BY 4.0 licenses.
+repository-code: "https://github.com/aseidelusa/fermionic-moore-read-gap"
+# The MIT and CC BY 4.0 licenses apply to distinct materials. See LICENSE.md.
 abstract: >-
-  Proof notes, certificate data and verification programs for the uniform gap
-  of the planar fermionic Moore–Read three-body Hamiltonian in the lowest
-  Landau level. Each unordered triple contributes a unit projector onto
-  internal degree three. The lower bound on the positive spectrum is
-  11399947481/1000000000000 for every particle number and angular momentum.
-  The full verification also requires the witness at
+  Proof notes, certificate data and verification programs for the spectral
+  gap of the fermionic Moore–Read three-body Hamiltonian in the lowest
+  Landau level. Each unordered triple contributes a unit orthogonal
+  projector. The planar gap is bounded below by 0.021973974496 uniformly
+  in particle number and angular momentum. On the sphere we obtain a
+  uniform positive gap at every flux and the same lower bound of
+  0.021973974496 in the large-flux lower limit, uniformly in particle
+  number. A full replay requires the unchanged external witness
   https://github.com/aseidelusa/fermionic-moore-read-gap/releases/download/v0.1/calm17h.npz
-  (651,025,906 bytes). The software is licensed under MIT. The proof notes
-  and supporting data, including the witness, are licensed under CC BY 4.0.
+  (651,025,906 bytes). The software is licensed under MIT and the original
+  research documents and supporting data under CC BY 4.0.
 keywords:
   - fractional quantum Hall effect
   - Moore–Read state

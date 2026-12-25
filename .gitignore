@@ -1,0 +1,16 @@
+# Keep the large external witness and generated products outside Git.
+/calm17h.npz
+**/calm17h.npz
+**/adjusted.npz
+**/mr-v02.*/
+**/mr-verify.*/
+**/core_17_*.bin
+**/shadow4.so
+**/__pycache__/
+*.py[cod]
+*.aux
+*.out
+*.toc
+*.synctex.gz
+.venv/
+.DS_Store

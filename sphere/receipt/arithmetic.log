@@ -1,0 +1,4 @@
+Pre-curvature lower bound in units of 1e-15, rounded down 21973974496234
+Sum of displayed losses multiplied by L, using rounded allowances 3754000010000000000
+Large-flux numerical implication verified for L >= 10^22
+Coverage of recorded low-flux logs agrees, 136 blocks for each congruence run
